@@ -77,8 +77,7 @@ def update(root, api):
     def repo_links(repos):
         return " · ".join(f"[{text(repo['name'])}](https://github.com/{username}/{repo['name']})" for repo in repos)
 
-    featured_keys = {repo["name"].casefold() for repo in featured}
-    latest = [repo for repo in eligible if repo["name"].casefold() not in featured_keys][:config["repository_limit"]]
+    latest = sorted(eligible, key=lambda repo: repo.get("pushed_at") or "", reverse=True)[:4]
     sections = {
         "STATS": f"![{summary}. Includes a chart of top primary languages.](assets/github-stats.svg?v=2)",
         "FEATURED": "![Featured project spotlight, automatically updated from GitHub](assets/featured-projects-developer.png?v=spotlight2)\n\n" + repo_links(featured),
