@@ -66,7 +66,7 @@ Available after the first profile refresh.
 
 ## `07 // LATEST REPOSITORIES`
 
-*Recently pushed public projects, excluding featured projects · Automatically refreshed from GitHub.*
+*Four most recently pushed public projects · Automatically refreshed from GitHub.*
 
 <!-- REPOSITORIES:START -->
 Available after the first profile refresh.
