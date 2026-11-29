@@ -40,4 +40,5 @@ def select_repositories(repositories, config):
 
 def select_featured(repositories, names):
     by_name = {repo["name"].casefold(): repo for repo in repositories}
-    return [by_name[name.casefold()] for name in names if name.casefold() in by_name]
+    by_id = {str(repo.get("id")): repo for repo in repositories if repo.get("id") is not None}
+    return [repo for name in names if (repo := by_id.get(name) or by_name.get(name.casefold())) is not None]

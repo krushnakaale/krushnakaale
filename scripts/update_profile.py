@@ -3,6 +3,7 @@
 import os
 import sys
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -54,7 +55,7 @@ def update(root, api):
         repo for repo in eligible
         if repo["name"].casefold() not in featured_ids
     ][:max(0, 4 - len(featured))]
-    featured_names = {repo["name"].casefold() for repo in eligible}
+    featured_names = {key for repo in eligible for key in (repo["name"].casefold(), str(repo.get("id")))}
     for name in config["featured_repositories"]:
         if name.casefold() not in featured_names:
             print(f"Featured repository unavailable: {name}", file=sys.stderr)
@@ -81,8 +82,8 @@ def update(root, api):
     sections = {
         "STATS": f"![{summary}. Includes a chart of top primary languages.](assets/github-stats.svg?v=2)",
         "FEATURED": "![Featured project spotlight, automatically updated from GitHub](assets/featured-projects-developer.png?v=spotlight2)\n\n" + repo_links(featured),
-        "REPOSITORIES": "![Latest repositories with transparent repository timeline strips, automatically updated from GitHub](assets/latest-repositories-hacker.png?v=timeline3)\n\n" + repo_links(latest)
-        + f"\n\n[View all repositories ↗](https://github.com/{username}?tab=repositories)",
+        "REPOSITORIES": "![Latest repositories — live GitHub data](assets/latest-repositories-hacker.png?v=cards4)\n\n" + repo_links(latest)
+        + f"\n\nLast successful data refresh: {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC\n\n[View all repositories ↗](https://github.com/{username}?tab=repositories)",
         "LANGUAGES": '<div align="center">\n\n![Live holographic language analytics](assets/language-breakdown.svg?v=4)\n\n</div>',
         "ACTIVITY": "![Latest public GitHub activity — two events per row](assets/activity-feed.svg?v=2)",
         "FOCUS": (
