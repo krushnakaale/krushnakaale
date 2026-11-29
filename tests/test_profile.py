@@ -105,7 +105,8 @@ class UpdateTests(unittest.TestCase):
         self.assertTrue((self.root / "assets/activity-feed.svg").is_file())
         self.assertIn(b"assets/activity-feed.svg", before)
         self.assertIn(b"Manual note.", before)
-        self.assertEqual(before.count(b"https://github.com/krushnakaale/Python-Projects"), 1)
+        # A repository can appear in both Featured and Latest when recently pushed.
+        self.assertEqual(before.count(b"https://github.com/krushnakaale/Python-Projects"), 2)
         self.assertFalse(update(self.root, self.api))
         self.assertEqual(self.readme.read_bytes(), before)
         self.repos = [{"name": "renamed"}, {"name": "added"}]
