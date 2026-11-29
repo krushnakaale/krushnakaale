@@ -39,7 +39,7 @@
 *Verified public metrics, refreshed automatically by GitHub Actions.*
 
 <!-- STATS:START -->
-![Public projects 11, Project stars 3, Project forks 1, Followers 4. Includes a chart of top primary languages.](assets/github-stats.svg?v=2)
+![Public projects 11, Project stars 2, Project forks 1, Followers 4. Includes a chart of top primary languages.](assets/github-stats.svg?v=2)
 <!-- STATS:END -->
 
 ![Developer command center, latest workflow status and repository language network](assets/command-center.svg?v=2)
@@ -71,7 +71,7 @@
 
 [Python-CLI-Projects](https://github.com/krushnakaale/Python-CLI-Projects) · [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant) · [Airbnb](https://github.com/krushnakaale/Airbnb)
 
-Last successful data refresh: 2026-11-29 17:21 UTC
+Last successful data refresh: 2026-11-29 20:37 UTC
 
 [View all repositories ↗](https://github.com/krushnakaale?tab=repositories)
 <!-- REPOSITORIES:END -->
