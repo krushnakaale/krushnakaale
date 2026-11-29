@@ -56,7 +56,7 @@ def render_latest_png(repositories, background_path, output_path, featured=False
     repos = list(repositories)
     if not featured:
         return render_repository_cards(repos, output_path)
-    return render_featured_spotlight(repos, output_path)
+    return render_featured_network(repos, output_path)
     width = 1100
     row_height = 166
     height = 16 + max(1, (len(repos) + 1) // 2) * row_height
@@ -253,4 +253,54 @@ def render_repository_cards(repos, output_path):
         label(x + 350, y + 121, str(repo.get("pushed_at") or "N/A")[:10], 13)
     if not repos:
         label(20, 80, "No recent public repositories", 18)
+    image.save(output_path, format="PNG", optimize=True)
+
+
+def render_featured_network(repos, output_path):
+    """Radial investigation board using live public repository metadata."""
+    from PIL import Image, ImageDraw, ImageFont
+    import math
+    repos = list(repos)[:4]
+    image = Image.new("RGBA", (1100, 620), (8, 15, 11, 255))
+    d = ImageDraw.Draw(image)
+    green = "#39FF88"
+    def font(size, bold=False):
+        return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans" + ("-Bold" if bold else "") + ".ttf", size)
+    def label(x, y, value, size=18, color="#D4E5DA", bold=False):
+        d.text((x, y), str(value), font=font(size, bold), fill=color, anchor="mm")
+    def fit(value, limit, size, bold=False):
+        value = str(value or "")
+        original = value
+        while value and d.textlength(value + ("…" if value != original else ""), font=font(size, bold)) > limit:
+            value = value[:-1]
+        return value + ("…" if value != original else "")
+    for x in range(0, 1100, 25):
+        d.line((x, 0, x, 620), fill="#111F17")
+    for y in range(0, 620, 25):
+        d.line((0, y, 1100, y), fill="#111F17")
+    d.rounded_rectangle((5, 5, 1094, 614), radius=20, outline="#294936", width=2)
+    label(550, 35, "PROJECT INVESTIGATION BOARD", 23, green, True)
+    label(550, 65, "FEATURED COLLECTION  /  GITHUB API", 14, "#91B5A0")
+    positions = [(235, 166), (865, 166), (235, 455), (865, 455)]
+    cx, cy = 550, 310
+    for x, y in positions[:len(repos)]:
+        distance = math.hypot(x-cx, y-cy)
+        for start in range(0, int(distance), 18):
+            end = min(start+10, distance)
+            d.line((cx+(x-cx)*start/distance, cy+(y-cy)*start/distance, cx+(x-cx)*end/distance, cy+(y-cy)*end/distance), fill="#65A86B", width=2)
+    d.ellipse((cx-116,cy-116,cx+116,cy+116), outline="#294D35", width=2)
+    d.ellipse((cx-101,cy-101,cx+101,cy+101), fill="#10251A", outline=green, width=3)
+    label(cx,cy-45,"SUBJECT",16,green)
+    label(cx,cy-12,"FEATURED",26,"#FFFFFF",True)
+    label(cx,cy+20,"PROJECTS",26,"#FFFFFF",True)
+    label(cx,cy+57,f"{len(repos):02} REPOSITORIES",14,"#A5C9B2")
+    for i, (repo, (x,y)) in enumerate(zip(repos, positions)):
+        d.rounded_rectangle((x-190,y-76,x+190,y+76),radius=14,fill="#101D15",outline="#3B7050",width=2)
+        d.ellipse((x-7,y-83,x+7,y-69),fill=green)
+        label(x,y-51,f"EVIDENCE {i+1:02}",14,"#8DC9A3")
+        label(x,y-18,fit(repo.get("name") or "Repository",350,22,True),22,"#FFFFFF",True)
+        label(x,y+12,fit(repo.get("language") or "Other",350,16),16,green)
+        d.line((x-166,y+31,x+166,y+31),fill="#294936")
+        label(x,y+51,f"STARS {int(repo.get('stargazers_count') or 0)}   /   FORKS {int(repo.get('forks_count') or 0)}",14,"#B5D0BF")
+    label(550,585,"PUBLIC REPOSITORIES  /  AUTOMATIC REFRESH",14,"#91B5A0")
     image.save(output_path, format="PNG", optimize=True)
