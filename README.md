@@ -59,12 +59,12 @@
 <!-- FEATURED:START -->
 ![Featured project spotlight, automatically updated from GitHub](assets/featured-projects-developer.png?v=spotlight2)
 
-[Python-Basic-Projects](https://github.com/krushnakaale/Python-Basic-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant) · [python-projects](https://github.com/krushnakaale/python-projects) · [Airbnb](https://github.com/krushnakaale/Airbnb)
+[Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant) · [Python-CLI-Projects](https://github.com/krushnakaale/Python-CLI-Projects) · [Airbnb](https://github.com/krushnakaale/Airbnb)
 <!-- FEATURED:END -->
 
 ## `07 // LATEST REPOSITORIES`
 
-*Freshest public builds first · Cyan repository cards · Automatically refreshed from GitHub.*
+*Recently pushed public projects, excluding featured projects · Automatically refreshed from GitHub.*
 
 <!-- REPOSITORIES:START -->
 ![Latest repositories with transparent repository timeline strips, automatically updated from GitHub](assets/latest-repositories-hacker.png?v=timeline3)
