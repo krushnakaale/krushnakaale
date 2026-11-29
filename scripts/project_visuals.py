@@ -55,7 +55,7 @@ def render_latest_png(repositories, background_path, output_path, featured=False
 
     repos = list(repositories)
     if not featured:
-        return render_repository_timeline(repos, output_path)
+        return render_repository_cards(repos, output_path)
     return render_featured_spotlight(repos, output_path)
     width = 1100
     row_height = 166
@@ -217,3 +217,40 @@ def render_featured_spotlight(repos, output_path):
     if not repos:
         label(24,70,"No featured projects available")
     image.save(output_path,format="PNG",optimize=True)
+
+
+def render_repository_cards(repos, output_path):
+    """Transparent two-column cards with readable live repository metadata."""
+    from PIL import Image, ImageDraw, ImageFont
+    width, step = 1100, 182
+    height = 70 + max(1, (len(repos) + 1) // 2) * step
+    image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    def font(size, bold=False):
+        return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans" + ("-Bold" if bold else "") + ".ttf", size)
+    def fit(value, limit, size, bold=False):
+        value = str(value or "")
+        original = value
+        while value and draw.textlength(value + ("…" if value != original else ""), font=font(size, bold)) > limit:
+            value = value[:-1]
+        return value + ("…" if value != original else "")
+    def label(x, y, value, size=16, color="#C5D1DD", bold=False):
+        draw.text((x, y), str(value), font=font(size, bold), fill=color)
+    label(12, 10, "REPOSITORY STREAM", 22, "#39FF88", True)
+    label(880, 15, "GITHUB API / SYNC", 14, "#39FF88")
+    for i, repo in enumerate(repos):
+        x, y = 12 + (i % 2) * 550, 48 + (i // 2) * step
+        draw.rounded_rectangle((x, y, x + 526, y + 166), radius=13, fill="#101B18", outline="#28483A", width=1)
+        draw.rounded_rectangle((x + 1, y + 15, x + 4, y + 151), radius=2, fill="#39FF88")
+        label(x + 18, y + 12, f"{i+1:02} / PUBLIC", 12, "#7FB7A0")
+        label(x + 18, y + 35, fit(repo.get("name"), 490, 22, True), 22, "#39FF88", True)
+        desc = " ".join(str(repo.get("description") or "Explore source code and project details.").split())
+        label(x + 18, y + 75, fit(desc, 490, 15), 15)
+        draw.line((x + 18, y + 108, x + 508, y + 108), fill="#28483A")
+        label(x + 18, y + 121, fit(repo.get("language") or "Other", 125, 13), 13, "#8CE4BC")
+        label(x + 154, y + 121, f"STARS {int(repo.get('stargazers_count') or 0)}", 13)
+        label(x + 249, y + 121, f"FORKS {int(repo.get('forks_count') or 0)}", 13)
+        label(x + 350, y + 121, str(repo.get("pushed_at") or "N/A")[:10], 13)
+    if not repos:
+        label(20, 80, "No recent public repositories", 18)
+    image.save(output_path, format="PNG", optimize=True)
