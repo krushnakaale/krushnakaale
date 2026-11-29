@@ -67,9 +67,11 @@
 *Recently pushed public projects, excluding featured projects · Automatically refreshed from GitHub.*
 
 <!-- REPOSITORIES:START -->
-![Latest repositories with transparent repository timeline strips, automatically updated from GitHub](assets/latest-repositories-hacker.png?v=timeline3)
+![Latest repositories — live GitHub data](assets/latest-repositories-hacker.png?v=cards4)
 
-[resume](https://github.com/krushnakaale/resume) · [yt-manager](https://github.com/krushnakaale/yt-manager) · [fresher-party-management-system](https://github.com/krushnakaale/fresher-party-management-system) · [SevaSetu](https://github.com/krushnakaale/SevaSetu) · [TA0023](https://github.com/krushnakaale/TA0023) · [MSBTE-Marksheet-Analyzer](https://github.com/krushnakaale/MSBTE-Marksheet-Analyzer) · [AnimateNav-html-css](https://github.com/krushnakaale/AnimateNav-html-css)
+[yt-manager](https://github.com/krushnakaale/yt-manager) · [fresher-party-management-system](https://github.com/krushnakaale/fresher-party-management-system) · [MSBTE-Marksheet-Analyzer](https://github.com/krushnakaale/MSBTE-Marksheet-Analyzer) · [resume](https://github.com/krushnakaale/resume) · [SevaSetu](https://github.com/krushnakaale/SevaSetu) · [TA0023](https://github.com/krushnakaale/TA0023) · [AnimateNav-html-css](https://github.com/krushnakaale/AnimateNav-html-css)
+
+Last successful data refresh: 2026-11-29 17:11 UTC
 
 [View all repositories ↗](https://github.com/krushnakaale?tab=repositories)
 <!-- REPOSITORIES:END -->
