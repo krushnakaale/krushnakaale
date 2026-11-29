@@ -64,7 +64,7 @@
 
 ## `07 // LATEST REPOSITORIES`
 
-*Recently pushed public projects, excluding featured projects · Automatically refreshed from GitHub.*
+*Four most recently pushed public projects · Automatically refreshed from GitHub.*
 
 <!-- REPOSITORIES:START -->
 ![Latest repositories — live GitHub data](assets/latest-repositories-hacker.png?v=cards4)
