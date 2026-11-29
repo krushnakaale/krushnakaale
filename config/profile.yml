@@ -1,6 +1,6 @@
 username: krushnakaale
 sort: recently_pushed
-repository_limit: 8
+repository_limit: 4
 include_forks: false
 exclude_repositories: []
 featured_repositories:
