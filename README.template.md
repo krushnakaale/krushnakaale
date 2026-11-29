@@ -4,7 +4,7 @@
 
 ![Python, Cybersecurity and Automation](assets/typing.svg)
 
-# Krushna Kale — Python Developer & Software Projects
+# Krushna Kale — Aspiring Developer | AI & Technology Enthusiast
 
 Explore Python programming projects, automation tools, web applications and AI voice assistant development. This profile showcases hands-on software development and cybersecurity learning.
 
@@ -66,7 +66,7 @@ Available after the first profile refresh.
 
 ## `07 // LATEST REPOSITORIES`
 
-*Freshest public builds first · Cyan repository cards · Automatically refreshed from GitHub.*
+*Recently pushed public projects, excluding featured projects · Automatically refreshed from GitHub.*
 
 <!-- REPOSITORIES:START -->
 Available after the first profile refresh.
