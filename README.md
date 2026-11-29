@@ -69,9 +69,9 @@
 <!-- REPOSITORIES:START -->
 ![Latest repositories — live GitHub data](assets/latest-repositories-hacker.png?v=cards4)
 
-[yt-manager](https://github.com/krushnakaale/yt-manager) · [fresher-party-management-system](https://github.com/krushnakaale/fresher-party-management-system) · [MSBTE-Marksheet-Analyzer](https://github.com/krushnakaale/MSBTE-Marksheet-Analyzer) · [resume](https://github.com/krushnakaale/resume) · [SevaSetu](https://github.com/krushnakaale/SevaSetu) · [TA0023](https://github.com/krushnakaale/TA0023) · [AnimateNav-html-css](https://github.com/krushnakaale/AnimateNav-html-css)
+[yt-manager](https://github.com/krushnakaale/yt-manager) · [fresher-party-management-system](https://github.com/krushnakaale/fresher-party-management-system) · [MSBTE-Marksheet-Analyzer](https://github.com/krushnakaale/MSBTE-Marksheet-Analyzer) · [resume](https://github.com/krushnakaale/resume)
 
-Last successful data refresh: 2026-11-29 17:11 UTC
+Last successful data refresh: 2026-11-29 17:14 UTC
 
 [View all repositories ↗](https://github.com/krushnakaale?tab=repositories)
 <!-- REPOSITORIES:END -->
