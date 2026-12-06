@@ -3,7 +3,6 @@ import json
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from html import escape
-from urllib.parse import quote
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -24,57 +23,6 @@ def collect(api, username, previous, today):
             break
     return events_by_id
 
-
-def backfill_commit_days(api, username, today):
-    """Backfill dates from authored commits on owned public repos (not push counts)."""
-    days = set()
-    page = 1
-    while page <= 4:
-        repos = api.get(f"/users/{username}/repos?per_page=100&type=owner&page={page}", list)
-        for repo in repos:
-            if repo.get("private") or repo.get("fork") or repo.get("archived") or repo.get("name", "").casefold() == username.casefold():
-                continue
-            name = repo["name"]
-            # GitHub's pushed_at records when a push reached the repository,
-            # which may differ from a commit's authored/committed date in IST.
-            # Credit the most recently observed push only if the default
-            # branch HEAD belongs to this GitHub user; ignore bot/other heads.
-            pushed_at, branch = repo.get("pushed_at"), repo.get("default_branch")
-            if pushed_at and branch:
-                try:
-                    pushed_day = datetime.fromisoformat(
-                        pushed_at.replace("Z", "+00:00")
-                    ).astimezone(IST).date()
-                except (ValueError, TypeError, AttributeError):
-                    pushed_day = None
-                if pushed_day is not None and pushed_day <= today:
-                    try:
-                        head = api.get(
-                            f"/repos/{username}/{name}/commits?sha={quote(branch, safe='')}&per_page=1",
-                            list,
-                        )
-                    except Exception:
-                        head = []
-                    if head and isinstance(head[0], dict):
-                        author = (head[0].get("author") or {}).get("login") or ""
-                        if str(author).casefold() == username.casefold():
-                            days.add(pushed_day)
-            # Fetch recent per-repo history; commit dates are used only for streak DAYS.
-            try:
-                commits = api.get(f"/repos/{username}/{name}/commits?author={username}&per_page=100", list)
-            except Exception:
-                continue
-            for commit in commits:
-                stamp = commit.get("commit", {}).get("committer", {}).get("date")
-                if not stamp:
-                    continue
-                day = datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(IST).date()
-                if day <= today:
-                    days.add(day)
-        if len(repos) < 100:
-            break
-        page += 1
-    return days
 
 def scores(days, today):
     days = {d for d in days if d <= today}
@@ -111,7 +59,7 @@ def render(days, today, events_by_id):
         color = "#164D2C" if day in days else "#212B32"
         lines += [f'<rect x="{x}" y="132" width="140" height="44" rx="6" fill="{color}"/>',
                   f'<text x="{x+70}" y="159" text-anchor="middle" font-size="16" fill="#DCE8E4">{day.strftime("%a %d")}</text>']
-    lines += ['<text x="550" y="213" text-anchor="middle" font-size="13" fill="#A0B0BC">Streak: authored commits + events · Push count: observed events only, incomplete</text>', '</g></svg>']
+    lines += ['<text x="550" y="213" text-anchor="middle" font-size="13" fill="#A0B0BC">Streak: observed personal push events + preserved historical days · IST</text>', '</g></svg>']
     return "\n".join(lines)
 
 def refresh(root, api, username):
@@ -121,7 +69,7 @@ def refresh(root, api, username):
     ledger = root / 'assets/push-events.json'
     recorded = json.loads(ledger.read_text(encoding='utf-8')) if ledger.exists() else {}
     events_by_id = collect(api, username, recorded, today)
-    days = previous | {date.fromisoformat(d) for d in events_by_id.values()} | backfill_commit_days(api, username, today)
+    days = previous | {date.fromisoformat(d) for d in events_by_id.values()}
     ledger.write_text(json.dumps(events_by_id, sort_keys=True, indent=2) + '\n', encoding='utf-8')
     history.write_text(json.dumps(sorted(d.isoformat() for d in days), indent=2) + "\n", encoding="utf-8")
     (root / "assets/push-streak.svg").write_text(render(days, today, events_by_id), encoding="utf-8")

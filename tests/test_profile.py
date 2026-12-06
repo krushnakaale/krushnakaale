@@ -138,38 +138,19 @@ class UpdateTests(unittest.TestCase):
 
 
 class PushStreakTests(unittest.TestCase):
-    def test_main_branch_push_keeps_ist_streak_with_future_dated_commit(self):
+    def test_pending_today_preserves_yesterday_streak(self):
         from datetime import date, timedelta
-        from scripts.push_streak import backfill_commit_days, scores
-
-        api = Mock()
-        def response(path, expected_type):
-            if "/repos?" in path:
-                return [
-                    {"name": "Python-GUI-Projects", "private": False,
-                     "fork": False, "archived": False, "default_branch": "main",
-                     "pushed_at": "2026-12-05T13:20:34Z"},
-                    {"name": "another-project", "private": False,
-                     "fork": False, "archived": False, "default_branch": "main",
-                     "pushed_at": "2026-12-05T13:20:34Z"},
-                ]
-            if "commits?sha=main" in path:
-                return [{"author": {"login": "someone-else" if "another-project" in path else "krushnakaale"}}]
-            if "commits?author=krushnakaale" in path:
-                return [] if "another-project" in path else [
-                    {"commit": {"committer": {"date": "2026-12-06T02:46:46Z"}}}
-                ]
-            raise AssertionError(path)
-
-        api.get.side_effect = response
+        from scripts.push_streak import scores, collect
         today = date(2026, 12, 6)
-        days = backfill_commit_days(api, "krushnakaale", today)
-        self.assertIn(date(2026, 12, 5), days)
-        self.assertIn(date(2026, 12, 6), days)
-        self.assertNotIn(date(2026, 12, 4), days)
-        preceding = {today - timedelta(days=n) for n in range(2, 15)}
-        self.assertEqual(scores(preceding | days, today)[0], 15)
-
+        days = {today - timedelta(days=n) for n in range(1, 15)}
+        self.assertEqual(scores(days, today)[0], 14)
+        api = Mock()
+        api.get.return_value = [
+            {"id": "1", "type": "PushEvent", "actor": {"login": "github-actions[bot]"}, "created_at": "2026-12-06T02:00:00Z"},
+            {"id": "2", "type": "PushEvent", "actor": {"login": "krushnakaale"}, "created_at": "2026-12-05T13:20:34Z"},
+        ]
+        self.assertEqual(collect(api, "krushnakaale", {}, today), {"2": "2026-12-05"})
+        self.assertEqual(scores(days | {today}, today)[0], 15)
 
 
 if __name__ == "__main__":
