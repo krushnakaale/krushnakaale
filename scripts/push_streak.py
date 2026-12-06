@@ -3,6 +3,7 @@ import json
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from html import escape
+from urllib.parse import quote
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -34,6 +35,30 @@ def backfill_commit_days(api, username, today):
             if repo.get("private") or repo.get("fork") or repo.get("archived") or repo.get("name", "").casefold() == username.casefold():
                 continue
             name = repo["name"]
+            # GitHub's pushed_at records when a push reached the repository,
+            # which may differ from a commit's authored/committed date in IST.
+            # Credit the most recently observed push only if the default
+            # branch HEAD belongs to this GitHub user; ignore bot/other heads.
+            pushed_at, branch = repo.get("pushed_at"), repo.get("default_branch")
+            if pushed_at and branch:
+                try:
+                    pushed_day = datetime.fromisoformat(
+                        pushed_at.replace("Z", "+00:00")
+                    ).astimezone(IST).date()
+                except (ValueError, TypeError, AttributeError):
+                    pushed_day = None
+                if pushed_day is not None and pushed_day <= today:
+                    try:
+                        head = api.get(
+                            f"/repos/{username}/{name}/commits?sha={quote(branch, safe='')}&per_page=1",
+                            list,
+                        )
+                    except Exception:
+                        head = []
+                    if head and isinstance(head[0], dict):
+                        author = (head[0].get("author") or {}).get("login") or ""
+                        if str(author).casefold() == username.casefold():
+                            days.add(pushed_day)
             # Fetch recent per-repo history; commit dates are used only for streak DAYS.
             try:
                 commits = api.get(f"/repos/{username}/{name}/commits?author={username}&per_page=100", list)
