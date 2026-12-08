@@ -69,9 +69,9 @@
 <!-- REPOSITORIES:START -->
 ![Latest repositories — live GitHub data](assets/latest-repositories-hacker.png?v=cards4)
 
-[CSE-PORTAL](https://github.com/krushnakaale/CSE-PORTAL) · [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [TA0023](https://github.com/krushnakaale/TA0023) · [SevaSetu](https://github.com/krushnakaale/SevaSetu)
+[Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [CSE-PORTAL](https://github.com/krushnakaale/CSE-PORTAL) · [TA0023](https://github.com/krushnakaale/TA0023) · [SevaSetu](https://github.com/krushnakaale/SevaSetu)
 
-Last successful data refresh: 2026-12-07 22:57 UTC
+Last successful data refresh: 2026-12-08 04:46 UTC
 
 [View all repositories ↗](https://github.com/krushnakaale?tab=repositories)
 <!-- REPOSITORIES:END -->
