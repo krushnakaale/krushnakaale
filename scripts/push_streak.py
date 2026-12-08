@@ -24,6 +24,40 @@ def collect(api, username, previous, today):
     return events_by_id
 
 
+def corroborated_push_days(api, username, today):
+    """Infer a recent push day only when repo metadata and personal HEAD agree.
+    Never use the commit timestamp alone as a push date.
+    """
+    days = set()
+    for page in range(1, 5):
+        repos = api.get(f"/users/{username}/repos?per_page=100&type=owner&page={page}", list)
+        for repo in repos:
+            if repo.get("private") or repo.get("fork") or repo.get("archived") or repo.get("name", "").casefold() == username.casefold():
+                continue
+            stamp, branch = repo.get("pushed_at"), repo.get("default_branch")
+            if not stamp or not branch:
+                continue
+            try:
+                day = datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(IST).date()
+                if not today - timedelta(days=7) <= day <= today:
+                    continue
+                from urllib.parse import quote
+                head = api.get(f"/repos/{username}/{repo['name']}/commits?sha={quote(branch, safe='')}&per_page=1", list)
+                if not head:
+                    continue
+                item = head[0]
+                if any((item.get(role) or {}).get("login", "").casefold() != username.casefold() for role in ("author", "committer")):
+                    continue
+                commit_day = datetime.fromisoformat(item["commit"]["committer"]["date"].replace("Z", "+00:00")).astimezone(IST).date()
+                if commit_day == day:
+                    days.add(day)
+            except (ValueError, KeyError, TypeError, AttributeError, RuntimeError):
+                continue
+        if len(repos) < 100:
+            break
+    return days
+
+
 def scores(days, today):
     days = {d for d in days if d <= today}
     cursor = today if today in days else today - timedelta(days=1)
@@ -59,7 +93,7 @@ def render(days, today, events_by_id):
         color = "#164D2C" if day in days else "#212B32"
         lines += [f'<rect x="{x}" y="132" width="140" height="44" rx="6" fill="{color}"/>',
                   f'<text x="{x+70}" y="159" text-anchor="middle" font-size="16" fill="#DCE8E4">{day.strftime("%a %d")}</text>']
-    lines += ['<text x="550" y="213" text-anchor="middle" font-size="13" fill="#A0B0BC">Streak: observed personal push events + preserved historical days · IST</text>', '</g></svg>']
+    lines += ['<text x="550" y="213" text-anchor="middle" font-size="13" fill="#A0B0BC">Streak: personal events + corroborated repo push dates + historical days · IST</text>', '</g></svg>']
     return "\n".join(lines)
 
 def refresh(root, api, username):
@@ -69,7 +103,7 @@ def refresh(root, api, username):
     ledger = root / 'assets/push-events.json'
     recorded = json.loads(ledger.read_text(encoding='utf-8')) if ledger.exists() else {}
     events_by_id = collect(api, username, recorded, today)
-    days = previous | {date.fromisoformat(d) for d in events_by_id.values()}
+    days = previous | {date.fromisoformat(d) for d in events_by_id.values()} | corroborated_push_days(api, username, today)
     ledger.write_text(json.dumps(events_by_id, sort_keys=True, indent=2) + '\n', encoding='utf-8')
     history.write_text(json.dumps(sorted(d.isoformat() for d in days), indent=2) + "\n", encoding="utf-8")
     (root / "assets/push-streak.svg").write_text(render(days, today, events_by_id), encoding="utf-8")

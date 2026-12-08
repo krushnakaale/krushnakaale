@@ -153,5 +153,22 @@ class PushStreakTests(unittest.TestCase):
         self.assertEqual(scores(days | {today}, today)[0], 15)
 
 
+class CorroboratedPushTests(unittest.TestCase):
+    def test_same_day_personal_head_only(self):
+        from datetime import date
+        from scripts.push_streak import corroborated_push_days
+        api = Mock()
+        def response(path, expected):
+            if "/repos?" in path:
+                return [{"name": name, "default_branch": "main",
+                         "pushed_at": "2026-12-07T03:20:35Z"}
+                        for name in ("valid", "bot", "mismatch")]
+            return [{"author": {"login": "krushnakaale"},
+                     "committer": {"login": "bot" if "/bot/" in path else "krushnakaale"},
+                     "commit": {"committer": {"date": "2026-12-06T03:00:00Z" if "/mismatch/" in path else "2026-12-07T16:49:54Z"}}}]
+        api.get.side_effect = response
+        self.assertEqual(corroborated_push_days(api, "krushnakaale", date(2026, 12, 8)), {date(2026, 12, 7)})
+
+
 if __name__ == "__main__":
     unittest.main()
