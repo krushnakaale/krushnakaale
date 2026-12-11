@@ -48,7 +48,7 @@
 
 ## `05 // DAILY PUSH STREAK`
 
-![Automatically tracked public push streak in IST](assets/push-streak.svg?v=598ef0595e6016b8)
+![Automatically tracked public push streak in IST](assets/push-streak.svg?v=da748f33a336e2cc)
 
 *Based on observed public push days; historical coverage may be incomplete.*
 
@@ -71,7 +71,7 @@
 
 [yt-manager](https://github.com/krushnakaale/yt-manager) · [ARCVEX](https://github.com/krushnakaale/ARCVEX) · [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [resume](https://github.com/krushnakaale/resume)
 
-Last successful data refresh: 2026-12-11 12:21 UTC
+Last successful data refresh: 2026-12-11 18:17 UTC
 
 [View all repositories ↗](https://github.com/krushnakaale?tab=repositories)
 <!-- REPOSITORIES:END -->
