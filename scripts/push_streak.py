@@ -1,5 +1,7 @@
 """Persist observed public push days in IST and render a compact dashboard."""
 import json
+import hashlib
+import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from html import escape
@@ -96,6 +98,12 @@ def render(days, today, events_by_id):
     lines += ['<text x="550" y="213" text-anchor="middle" font-size="13" fill="#A0B0BC">Streak: personal events + corroborated repo push dates + historical days · IST</text>', '</g></svg>']
     return "\n".join(lines)
 
+def version_streak_image(markdown, svg):
+    version = hashlib.sha256(svg.encode("utf-8")).hexdigest()[:16]
+    return re.sub(r"assets/push-streak\.svg(?:\?v=[^\s)\"<>]+)?",
+                  "assets/push-streak.svg?v=" + version, markdown)
+
+
 def refresh(root, api, username):
     history = root / "assets/push-days.json"
     previous = {date.fromisoformat(d) for d in json.loads(history.read_text())} if history.exists() else set()
@@ -108,4 +116,11 @@ def refresh(root, api, username):
     # so later scheduled runs cannot erase already observed activity.
     ledger.write_text(json.dumps(events_by_id, sort_keys=True, indent=2) + '\n', encoding='utf-8')
     history.write_text(json.dumps(sorted(d.isoformat() for d in days), indent=2) + "\n", encoding="utf-8")
-    (root / "assets/push-streak.svg").write_text(render(days, today, events_by_id), encoding="utf-8")
+    svg = render(days, today, events_by_id)
+    (root / "assets/push-streak.svg").write_text(svg, encoding="utf-8")
+    readme = root / "README.md"
+    if readme.exists():
+        original = readme.read_text(encoding="utf-8")
+        updated = version_streak_image(original, svg)
+        if updated != original:
+            readme.write_text(updated, encoding="utf-8")

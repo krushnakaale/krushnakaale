@@ -170,5 +170,15 @@ class CorroboratedPushTests(unittest.TestCase):
         self.assertEqual(corroborated_push_days(api, "krushnakaale", date(2026, 12, 8)), {date(2026, 12, 7)})
 
 
+class StreakCacheTests(unittest.TestCase):
+    def test_cache_key_changes_only_with_svg(self):
+        from scripts.push_streak import version_streak_image
+        original = "![streak](assets/push-streak.svg?v=old)"
+        first = version_streak_image(original, "<svg>19</svg>")
+        self.assertNotEqual(first, original)
+        self.assertEqual(first, version_streak_image(first, "<svg>19</svg>"))
+        self.assertNotEqual(first, version_streak_image(first, "<svg>20</svg>"))
+
+
 if __name__ == "__main__":
     unittest.main()
