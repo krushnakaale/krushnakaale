@@ -59,7 +59,7 @@
 <!-- FEATURED:START -->
 ![Featured project spotlight, automatically updated from GitHub](assets/featured-projects-developer.png?v=spotlight2)
 
-[Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant) · [Python-CLI-Projects](https://github.com/krushnakaale/Python-CLI-Projects) · [ARCVEX](https://github.com/krushnakaale/ARCVEX)
+[Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant) · [Python-CLI-Projects](https://github.com/krushnakaale/Python-CLI-Projects) · [yt-manager](https://github.com/krushnakaale/yt-manager)
 <!-- FEATURED:END -->
 
 ## `07 // LATEST REPOSITORIES`
@@ -69,9 +69,9 @@
 <!-- REPOSITORIES:START -->
 ![Latest repositories — live GitHub data](assets/latest-repositories-hacker.png?v=cards4)
 
-[ARCVEX](https://github.com/krushnakaale/ARCVEX) · [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [resume](https://github.com/krushnakaale/resume) · [CSE-PORTAL](https://github.com/krushnakaale/CSE-PORTAL)
+[yt-manager](https://github.com/krushnakaale/yt-manager) · [ARCVEX](https://github.com/krushnakaale/ARCVEX) · [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [resume](https://github.com/krushnakaale/resume)
 
-Last successful data refresh: 2026-12-11 02:02 UTC
+Last successful data refresh: 2026-12-11 12:18 UTC
 
 [View all repositories ↗](https://github.com/krushnakaale?tab=repositories)
 <!-- REPOSITORIES:END -->
