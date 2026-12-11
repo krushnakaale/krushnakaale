@@ -104,6 +104,8 @@ def refresh(root, api, username):
     recorded = json.loads(ledger.read_text(encoding='utf-8')) if ledger.exists() else {}
     events_by_id = collect(api, username, recorded, today)
     days = previous | {date.fromisoformat(d) for d in events_by_id.values()} | corroborated_push_days(api, username, today)
+    # Personal events and corroborated default-branch push dates are persisted
+    # so later scheduled runs cannot erase already observed activity.
     ledger.write_text(json.dumps(events_by_id, sort_keys=True, indent=2) + '\n', encoding='utf-8')
     history.write_text(json.dumps(sorted(d.isoformat() for d in days), indent=2) + "\n", encoding="utf-8")
     (root / "assets/push-streak.svg").write_text(render(days, today, events_by_id), encoding="utf-8")
