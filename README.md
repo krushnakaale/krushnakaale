@@ -39,7 +39,7 @@
 *Verified public metrics, refreshed automatically by GitHub Actions.*
 
 <!-- STATS:START -->
-![Public projects 12, Project stars 2, Project forks 1, Followers 4. Includes a chart of top primary languages.](assets/github-stats.svg?v=2)
+![Public projects 13, Project stars 2, Project forks 1, Followers 4. Includes a chart of top primary languages.](assets/github-stats.svg?v=2)
 <!-- STATS:END -->
 
 ![Developer command center, latest workflow status and repository language network](assets/command-center.svg?v=2)
@@ -59,7 +59,7 @@
 <!-- FEATURED:START -->
 ![Featured project spotlight, automatically updated from GitHub](assets/featured-projects-developer.png?v=spotlight2)
 
-[Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant) · [Python-CLI-Projects](https://github.com/krushnakaale/Python-CLI-Projects) · [resume](https://github.com/krushnakaale/resume)
+[Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant) · [Python-CLI-Projects](https://github.com/krushnakaale/Python-CLI-Projects) · [ARCVEX](https://github.com/krushnakaale/ARCVEX)
 <!-- FEATURED:END -->
 
 ## `07 // LATEST REPOSITORIES`
@@ -69,9 +69,9 @@
 <!-- REPOSITORIES:START -->
 ![Latest repositories — live GitHub data](assets/latest-repositories-hacker.png?v=cards4)
 
-[Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [resume](https://github.com/krushnakaale/resume) · [CSE-PORTAL](https://github.com/krushnakaale/CSE-PORTAL) · [TA0023](https://github.com/krushnakaale/TA0023)
+[ARCVEX](https://github.com/krushnakaale/ARCVEX) · [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [resume](https://github.com/krushnakaale/resume) · [CSE-PORTAL](https://github.com/krushnakaale/CSE-PORTAL)
 
-Last successful data refresh: 2026-12-10 08:19 UTC
+Last successful data refresh: 2026-12-11 02:02 UTC
 
 [View all repositories ↗](https://github.com/krushnakaale?tab=repositories)
 <!-- REPOSITORIES:END -->
