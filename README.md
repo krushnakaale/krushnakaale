@@ -48,7 +48,7 @@
 
 ## `05 // DAILY PUSH STREAK`
 
-![Automatically tracked public push streak in IST](assets/push-streak.svg?v=b43a586a4eee437b)
+![Automatically tracked public push streak in IST](assets/push-streak.svg?v=c959a43af9be424a)
 
 *Based on observed public push days; historical coverage may be incomplete.*
 
@@ -69,9 +69,9 @@
 <!-- REPOSITORIES:START -->
 ![Latest repositories — live GitHub data](assets/latest-repositories-hacker.png?v=cards4)
 
-[Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant) · [yt-manager](https://github.com/krushnakaale/yt-manager) · [ARCVEX](https://github.com/krushnakaale/ARCVEX)
+[yt-manager](https://github.com/krushnakaale/yt-manager) · [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant) · [ARCVEX](https://github.com/krushnakaale/ARCVEX)
 
-Last successful data refresh: 2026-12-20 01:58 UTC
+Last successful data refresh: 2026-12-20 08:16 UTC
 
 [View all repositories ↗](https://github.com/krushnakaale?tab=repositories)
 <!-- REPOSITORIES:END -->
