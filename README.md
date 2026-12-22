@@ -39,7 +39,7 @@
 *Verified public metrics, refreshed automatically by GitHub Actions.*
 
 <!-- STATS:START -->
-![Public projects 13, Project stars 2, Project forks 1, Followers 4. Includes a chart of top primary languages.](assets/github-stats.svg?v=2)
+![Public projects 14, Project stars 2, Project forks 1, Followers 4. Includes a chart of top primary languages.](assets/github-stats.svg?v=2)
 <!-- STATS:END -->
 
 ![Developer command center, latest workflow status and repository language network](assets/command-center.svg?v=2)
@@ -59,7 +59,7 @@
 <!-- FEATURED:START -->
 ![Featured project spotlight, automatically updated from GitHub](assets/featured-projects-developer.png?v=spotlight2)
 
-[Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant) · [Python-CLI-Projects](https://github.com/krushnakaale/Python-CLI-Projects) · [yt-manager](https://github.com/krushnakaale/yt-manager)
+[Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant) · [Python-CLI-Projects](https://github.com/krushnakaale/Python-CLI-Projects) · [bhaiAI-Your-Personal-AI](https://github.com/krushnakaale/bhaiAI-Your-Personal-AI)
 <!-- FEATURED:END -->
 
 ## `07 // LATEST REPOSITORIES`
@@ -69,9 +69,9 @@
 <!-- REPOSITORIES:START -->
 ![Latest repositories — live GitHub data](assets/latest-repositories-hacker.png?v=cards4)
 
-[yt-manager](https://github.com/krushnakaale/yt-manager) · [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant) · [ARCVEX](https://github.com/krushnakaale/ARCVEX)
+[bhaiAI-Your-Personal-AI](https://github.com/krushnakaale/bhaiAI-Your-Personal-AI) · [yt-manager](https://github.com/krushnakaale/yt-manager) · [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant)
 
-Last successful data refresh: 2026-12-22 00:42 UTC
+Last successful data refresh: 2026-12-22 07:05 UTC
 
 [View all repositories ↗](https://github.com/krushnakaale?tab=repositories)
 <!-- REPOSITORIES:END -->
