@@ -165,9 +165,88 @@ class CorroboratedPushTests(unittest.TestCase):
                         for name in ("valid", "bot", "mismatch")]
             return [{"author": {"login": "krushnakaale"},
                      "committer": {"login": "bot" if "/bot/" in path else "krushnakaale"},
-                     "commit": {"committer": {"date": "2026-12-06T03:00:00Z" if "/mismatch/" in path else "2026-12-07T16:49:54Z"}}}]
+                     "commit": {"committer": {"date": "2026-12-06T03:00:00Z" if "/mismatch/" in path else "2026-12-07T03:19:54Z"}}}]
         api.get.side_effect = response
         self.assertEqual(corroborated_push_days(api, "krushnakaale", date(2026, 12, 8)), {date(2026, 12, 7)})
+
+
+    def test_repo_feed_recovers_real_ids_without_duplicates_or_bots(self):
+        from datetime import date
+        from scripts.push_streak import collect, corroborated_push_days
+        api = Mock()
+        day = date(2026, 12, 23)
+        personal = {"id": "real-1", "type": "PushEvent", "public": True,
+                    "actor": {"login": "krushnakaale"}, "created_at": "2026-12-23T03:19:46Z"}
+        extra = dict(personal, id="real-2", created_at="2026-12-22T20:00:00Z")
+        bot = dict(personal, id="bot", actor={"login": "github-actions[bot]", "type": "Bot"})
+        private = dict(personal, id="private", public=False)
+        future = dict(personal, id="future", created_at="2026-12-24T03:00:00Z")
+        def response(path, expected):
+            if "/users/" in path and "/events/" in path:
+                return [personal]
+            if "/repos?" in path:
+                return [{"name": "valid", "default_branch": "main", "pushed_at": personal["created_at"]}]
+            if "/events?" in path:
+                return [personal, extra, bot, private, future]
+            return []
+        api.get.side_effect = response
+        ledger = collect(api, "krushnakaale", {"old": "2026-12-22"}, day)
+        self.assertEqual(corroborated_push_days(api, "krushnakaale", day, ledger), set())
+        self.assertEqual(ledger, {"old": "2026-12-22", "real-1": "2026-12-23", "real-2": "2026-12-23"})
+
+    def test_local_identity_is_scoped_and_cannot_override_other_actor(self):
+        from datetime import date
+        from scripts.push_streak import corroborated_push_days
+        day = date(2026, 12, 23)
+        stamp = "2026-12-23T03:19:46Z"
+        raw = {"name": "Krushna Kale", "email": "krushna@bhaiai.local",
+               "date": "2026-12-23T03:19:03Z"}
+        alias_head = {"author": None, "committer": None,
+                      "commit": {"author": raw, "committer": raw}}
+        for label, name, head, events, expected in [
+            ("confirmed alias", "bhaiAI-Your-Personal-AI", alias_head, [], {day}),
+            ("unrelated repo", "other", alias_head, [], set()),
+            ("mapped bot", "bhaiAI-Your-Personal-AI",
+             dict(alias_head, committer={"login": "github-actions[bot]", "type": "Bot"}), [], set()),
+            ("different mapped user", "bhaiAI-Your-Personal-AI",
+             dict(alias_head, author={"login": "someone-else"}), [], set()),
+            ("wrong raw email", "bhaiAI-Your-Personal-AI",
+             dict(alias_head, commit={"author": dict(raw, email="other@example.org"), "committer": raw}), [], set()),
+            ("stale same-day HEAD", "bhaiAI-Your-Personal-AI",
+             dict(alias_head, commit={"author": raw, "committer": dict(raw, date="2026-12-23T01:00:00Z")}), [], set()),
+            ("commit after push", "bhaiAI-Your-Personal-AI",
+             dict(alias_head, commit={"author": raw, "committer": dict(raw, date="2026-12-23T03:20:00Z")}), [], set()),
+            ("bot actually pushed", "bhaiAI-Your-Personal-AI", alias_head,
+             [{"id": "bot", "type": "PushEvent", "actor": {"login": "github-actions[bot]"},
+               "created_at": stamp}], set()),
+        ]:
+            with self.subTest(label=label):
+                api = Mock()
+                def response(path, expected_type):
+                    if "/repos?" in path:
+                        return [{"name": name, "default_branch": "main", "pushed_at": stamp}]
+                    if "/events?" in path:
+                        return events
+                    return [head]
+                api.get.side_effect = response
+                ledger = {}
+                self.assertEqual(corroborated_push_days(api, "krushnakaale", day, ledger), expected)
+                self.assertEqual(ledger, {})  # Day evidence must not invent event IDs.
+
+    def test_optional_repo_feed_failure_does_not_erase_history(self):
+        from datetime import date
+        from scripts.push_streak import corroborated_push_days
+        api = Mock()
+        api.get.side_effect = [
+            [{"name": "valid", "default_branch": "main", "pushed_at": "2026-12-23T03:20:00Z"}],
+            GitHubError("feed unavailable"),
+            [{"author": {"login": "krushnakaale"}, "committer": {"login": "krushnakaale"},
+              "commit": {"committer": {"date": "2026-12-23T03:19:00Z"}}}],
+        ]
+        ledger = {"old": "2026-12-22"}
+        self.assertEqual(corroborated_push_days(api, "krushnakaale", date(2026, 12, 23), ledger),
+                         {date(2026, 12, 23)})
+        self.assertEqual(ledger, {"old": "2026-12-22"})
 
 
 class StreakCacheTests(unittest.TestCase):

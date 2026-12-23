@@ -48,7 +48,7 @@
 
 ## `05 // DAILY PUSH STREAK`
 
-![Automatically tracked public push streak in IST](assets/push-streak.svg?v=c61270543b9838ee)
+![Automatically tracked public push streak in IST](assets/push-streak.svg?v=c5045c81995aff8f)
 
 *Based on observed public push days; historical coverage may be incomplete.*
 

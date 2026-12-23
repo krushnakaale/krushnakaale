@@ -8,55 +8,131 @@ from html import escape
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
+# Owner-confirmed local identity; scoped to this one repository, never global.
+LOCAL_IDENTITIES = {
+    ("krushnakaale", "bhaiai-your-personal-ai"): ("krushna kale", "krushna@bhaiai.local"),
+}
+RECENT_DAYS = 7
+
+
+def timestamp(value):
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError("Missing timezone")
+    return parsed
+
+
+def personal_actor(actor, username):
+    login = (actor or {}).get("login", "")
+    return (login.casefold() == username.casefold()
+            and not login.casefold().endswith("[bot]")
+            and (actor or {}).get("type", "").casefold() != "bot")
+
+
+def add_event(events_by_id, event, username, today):
+    if (event.get("type") != "PushEvent" or event.get("public") is False
+            or not personal_actor(event.get("actor"), username) or not event.get("id")):
+        return
+    try:
+        day = timestamp(event["created_at"]).astimezone(IST).date()
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return
+    if day <= today:
+        events_by_id.setdefault(str(event["id"]), day.isoformat())
+
+
 def collect(api, username, previous, today):
     events_by_id = dict(previous)
     for page in range(1, 4):
         events = api.get(f"/users/{username}/events/public?per_page=100&page={page}", list)
         for event in events:
-            if event.get("type") != "PushEvent" or event.get("public") is False:
-                continue
-            if event.get("actor", {}).get("login", "").casefold() != username.casefold():
-                continue
-            day = datetime.fromisoformat(event["created_at"].replace("Z", "+00:00")).astimezone(IST).date()
-            if day <= today:
-                if event.get('id'):
-                    events_by_id[str(event['id'])] = day.isoformat()
+            add_event(events_by_id, event, username, today)
         if len(events) < 100:
             break
     return events_by_id
 
 
-def corroborated_push_days(api, username, today):
-    """Infer a recent push day only when repo metadata and personal HEAD agree.
-    Never use the commit timestamp alone as a push date.
-    """
-    days = set()
+def recent_repositories(api, username, today):
     for page in range(1, 5):
         repos = api.get(f"/users/{username}/repos?per_page=100&type=owner&page={page}", list)
         for repo in repos:
-            if repo.get("private") or repo.get("fork") or repo.get("archived") or repo.get("name", "").casefold() == username.casefold():
+            if (repo.get("private") or repo.get("fork") or repo.get("archived")
+                    or repo.get("name", "").casefold() == username.casefold()
+                    or (repo.get("owner") or {}).get("login", username).casefold() != username.casefold()):
                 continue
-            stamp, branch = repo.get("pushed_at"), repo.get("default_branch")
-            if not stamp or not branch:
+            if not repo.get("pushed_at") or not repo.get("default_branch"):
                 continue
             try:
-                day = datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(IST).date()
-                if not today - timedelta(days=7) <= day <= today:
-                    continue
-                from urllib.parse import quote
-                head = api.get(f"/repos/{username}/{repo['name']}/commits?sha={quote(branch, safe='')}&per_page=1", list)
-                if not head:
-                    continue
-                item = head[0]
-                if any((item.get(role) or {}).get("login", "").casefold() != username.casefold() for role in ("author", "committer")):
-                    continue
-                commit_day = datetime.fromisoformat(item["commit"]["committer"]["date"].replace("Z", "+00:00")).astimezone(IST).date()
-                if commit_day == day:
-                    days.add(day)
-            except (ValueError, KeyError, TypeError, AttributeError, RuntimeError):
+                pushed = timestamp(repo["pushed_at"])
+                day = pushed.astimezone(IST).date()
+                if today - timedelta(days=RECENT_DAYS) <= day <= today:
+                    yield repo, pushed, day
+            except (ValueError, KeyError, TypeError, AttributeError):
                 continue
         if len(repos) < 100:
             break
+
+
+def personal_commit(item, username, repo_name):
+    alias = LOCAL_IDENTITIES.get((username.casefold(), repo_name.casefold()))
+    for role in ("author", "committer"):
+        mapped = item.get(role)
+        raw = item["commit"].get(role) or {}
+        if mapped is not None:
+            if not personal_actor(mapped, username):
+                return False
+        elif not alias or (raw.get("name", "").casefold(), raw.get("email", "").casefold()) != alias:
+            return False
+    return True
+
+
+def corroborated_push_days(api, username, today, events_by_id=None):
+    """Prefer actor-attributed repo PushEvents, then conservative day-only evidence.
+
+    Repository timestamps and commit identity are corroboration, not proof of who
+    pushed. Never manufacture a PushEvent ID or count a commit as an event.
+    """
+    from urllib.parse import quote
+    if events_by_id is None:
+        events_by_id = {}
+    days = set()
+    for repo, pushed, day in recent_repositories(api, username, today):
+        path = f"/repos/{username}/{quote(repo['name'], safe='')}"
+        # Public repository feeds may contain events missing in the user feed.
+        # Collect the same real IDs into one ledger to prevent double counting.
+        repo_pushes = []
+        try:
+            for page in range(1, 4):
+                events = api.get(f"{path}/events?per_page=100&page={page}", list)
+                for event in events:
+                    add_event(events_by_id, event, username, today)
+                    if event.get("type") == "PushEvent":
+                        repo_pushes.append(event)
+                if len(events) < 100:
+                    break
+        except RuntimeError:
+            pass  # Some repositories or tokens cannot read the optional feed.
+        try:
+            # If the repository feed already names a different actor for the
+            # latest push, do not use HEAD metadata to override that evidence.
+            conflicting = any(
+                not personal_actor(event.get("actor"), username)
+                and abs((timestamp(event["created_at"]) - pushed).total_seconds()) <= 120
+                for event in repo_pushes
+                if event.get("created_at")
+            )
+            if conflicting:
+                continue
+            head = api.get(f"{path}/commits?sha={quote(repo['default_branch'], safe='')}&per_page=1", list)
+            if not head or not personal_commit(head[0], username, repo["name"]):
+                continue
+            committed = timestamp(head[0]["commit"]["committer"]["date"])
+            # Avoid stale HEADs, future commits and unrelated repo updates.
+            if (committed.astimezone(IST).date() == day
+                    and timedelta(0) <= pushed - committed <= timedelta(minutes=10)):
+                days.add(day)
+        except (ValueError, KeyError, TypeError, AttributeError, RuntimeError):
+            continue
     return days
 
 
@@ -111,7 +187,8 @@ def refresh(root, api, username):
     ledger = root / 'assets/push-events.json'
     recorded = json.loads(ledger.read_text(encoding='utf-8')) if ledger.exists() else {}
     events_by_id = collect(api, username, recorded, today)
-    days = previous | {date.fromisoformat(d) for d in events_by_id.values()} | corroborated_push_days(api, username, today)
+    corroborated = corroborated_push_days(api, username, today, events_by_id)
+    days = previous | {date.fromisoformat(d) for d in events_by_id.values()} | corroborated
     # Personal events and corroborated default-branch push dates are persisted
     # so later scheduled runs cannot erase already observed activity.
     ledger.write_text(json.dumps(events_by_id, sort_keys=True, indent=2) + '\n', encoding='utf-8')
