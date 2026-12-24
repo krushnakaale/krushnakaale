@@ -116,6 +116,22 @@ class UpdateTests(unittest.TestCase):
         self.assertIn("https://github.com/krushnakaale/added", current)
         self.assertNotIn("https://github.com/krushnakaale/first", current)
 
+    def test_public_repo_count_includes_profile_forks_and_archived(self):
+        self.repos = [
+            {"name": "Python-Projects", "language": "Python"},
+            {"name": "krushnakaale"},
+            {"name": "fork", "fork": True},
+            {"name": "archived", "archived": True},
+            {"name": "private", "private": True},
+            {"name": "internal", "private": True, "visibility": "internal"},
+        ]
+        update(self.root, self.api)
+        self.assertIn("Public repositories 4", self.readme.read_text())
+        svg = ElementTree.parse(self.root / "assets/github-stats.svg")
+        nodes = svg.findall(".//{http://www.w3.org/2000/svg}text")
+        self.assertEqual(next(node.text for node in nodes if node.get("x") == "193" and node.get("y") == "143"), "4")
+        self.assertIn("1 tracked projects", (self.root / "assets/command-center.svg").read_text())
+
     def test_failed_api_preserves_existing_outputs(self):
         update(self.root, self.api)
         before = self.readme.read_bytes()

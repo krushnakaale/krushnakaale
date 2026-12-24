@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Refresh public data while preserving the manually maintained profile."""
 import os
+import hashlib
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -47,7 +48,10 @@ def update(root, api):
     user = api.get(f"/users/{username}", dict)
     if type(user.get("followers")) is not int or user["followers"] < 0:
         raise ValueError("GitHub returned an invalid follower count")
-    eligible = select_repositories(fetch_repositories(api, username), config)
+    repositories = fetch_repositories(api, username)
+    public_count = sum(not repo.get("private") and repo.get("visibility", "public") == "public"
+                       for repo in repositories)
+    eligible = select_repositories(repositories, config)
     featured = select_featured(eligible, config["featured_repositories"])
     # Curated picks first; automatically fill the remaining spotlight slots.
     featured_ids = {repo["name"].casefold() for repo in featured}
@@ -61,7 +65,7 @@ def update(root, api):
             print(f"Featured repository unavailable: {name}", file=sys.stderr)
     activity = public_activity(api, username)
     metrics = [
-        ("Public projects", len(eligible)),
+        ("Public repositories", public_count),
         ("Project stars", sum(int(repo.get("stargazers_count") or 0) for repo in eligible)),
         ("Project forks", sum(int(repo.get("forks_count") or 0) for repo in eligible)),
         ("Followers", user["followers"]),
@@ -74,12 +78,14 @@ def update(root, api):
             raise ValueError("Invalid GitHub language byte counts")
         code_languages.update(counts)
     summary = ", ".join(f"{label} {value}" for label, value in metrics)
+    svg = render_stats(metrics, languages)
+    stats_version = hashlib.sha256(svg.encode("utf-8")).hexdigest()[:16]
     def repo_links(repos):
         return " · ".join(f"[{text(repo['name'])}](https://github.com/{username}/{repo['name']})" for repo in repos)
 
     latest = sorted(eligible, key=lambda repo: repo.get("pushed_at") or "", reverse=True)[:4]
     sections = {
-        "STATS": f"![{summary}. Includes a chart of top primary languages.](assets/github-stats.svg?v=2)",
+        "STATS": f"![{summary}. Includes a chart of top primary languages.](assets/github-stats.svg?v={stats_version})",
         "FEATURED": "![Featured project spotlight, automatically updated from GitHub](assets/featured-projects-developer.png?v=spotlight2)\n\n" + repo_links(featured),
         "REPOSITORIES": "![Latest repositories — live GitHub data](assets/latest-repositories-hacker.png?v=cards4)\n\n" + repo_links(latest)
         + f"\n\nLast successful data refresh: {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC\n\n[View all repositories ↗](https://github.com/{username}?tab=repositories)",
@@ -117,7 +123,6 @@ def update(root, api):
     replace_if_changed(root / "assets/identity-mission.svg", "\n".join(focus_lines))
     command_changed = replace_if_changed(root / "assets/command-center.svg", render_command(api, username, eligible, activity))
     refreshed = render_regions(original, sections)
-    svg = render_stats(metrics, languages)
     stats_changed = replace_if_changed(root / "assets/github-stats.svg", svg)
     language_changed = replace_if_changed(root / "assets/language-breakdown.svg", render_language_pie(code_languages, len(eligible)))
     featured_changed = replace_if_changed(root / "assets/featured-projects.svg", render_projects(featured, featured=True))

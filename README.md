@@ -39,7 +39,7 @@
 *Verified public metrics, refreshed automatically by GitHub Actions.*
 
 <!-- STATS:START -->
-![Public projects 14, Project stars 2, Project forks 1, Followers 4. Includes a chart of top primary languages.](assets/github-stats.svg?v=2)
+![Public repositories 15, Project stars 2, Project forks 1, Followers 4. Includes a chart of top primary languages.](assets/github-stats.svg?v=fb9201a650637cc2)
 <!-- STATS:END -->
 
 ![Developer command center, latest workflow status and repository language network](assets/command-center.svg?v=2)
