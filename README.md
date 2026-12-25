@@ -48,9 +48,9 @@
 
 ## `05 // DAILY PUSH STREAK`
 
-![Automatically tracked public push streak in IST](assets/push-streak.svg?v=a070e7b60211b61d)
+![Automatically tracked personal push streak in IST](assets/push-streak.svg?v=a070e7b60211b61d)
 
-*Based on observed public push days; historical coverage may be incomplete.*
+*Based on observed personal push days; optional private activity is aggregate-only. Historical coverage may be incomplete.*
 
 ## `06 // FEATURED PROJECTS`
 

@@ -10,7 +10,7 @@ def render_activity(events):
         '<title>Live public GitHub activity feed</title>',
         f'<rect width="1100" height="{height}" fill="#0D1117"/>',
         '<text x="30" y="35" font-family="monospace" font-size="21" fill="#39FF88">● ACTIVITY STREAM</text>',
-        '<text x="1070" y="35" text-anchor="end" font-family="monospace" font-size="17" fill="#22D3EE">GITHUB API // PUBLIC EVENTS</text>',
+        '<text x="1070" y="35" text-anchor="end" font-family="monospace" font-size="17" fill="#22D3EE">GITHUB API // PUBLIC ACTIVITY</text>',
     ]
     if not events:
         lines.append('<text x="32" y="104" font-family="monospace" font-size="19" fill="#C5D1DD">No recent public events available.</text>')

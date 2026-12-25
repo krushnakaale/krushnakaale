@@ -40,7 +40,7 @@ def replace_if_changed(path, value):
     return True
 
 
-def update(root, api):
+def update(root, api, private_count=None):
     config = load_config(root / "config/profile.yml")
     username = config["username"]
     readme = root / "README.md"
@@ -63,7 +63,9 @@ def update(root, api):
     for name in config["featured_repositories"]:
         if name.casefold() not in featured_names:
             print(f"Featured repository unavailable: {name}", file=sys.stderr)
-    activity = public_activity(api, username)
+    activity = public_activity(api, username, eligible)
+    activity_svg = render_activity(activity)
+    activity_version = hashlib.sha256(activity_svg.encode('utf-8')).hexdigest()[:16]
     metrics = [
         ("Public repositories", public_count),
         ("Project stars", sum(int(repo.get("stargazers_count") or 0) for repo in eligible)),
@@ -78,7 +80,8 @@ def update(root, api):
             raise ValueError("Invalid GitHub language byte counts")
         code_languages.update(counts)
     summary = ", ".join(f"{label} {value}" for label, value in metrics)
-    svg = render_stats(metrics, languages)
+    summary += f", Private repositories {private_count if private_count is not None else 'not synced'}"
+    svg = render_stats(metrics, languages, private_count=private_count)
     stats_version = hashlib.sha256(svg.encode("utf-8")).hexdigest()[:16]
     def repo_links(repos):
         return " · ".join(f"[{text(repo['name'])}](https://github.com/{username}/{repo['name']})" for repo in repos)
@@ -90,7 +93,7 @@ def update(root, api):
         "REPOSITORIES": "![Latest repositories — live GitHub data](assets/latest-repositories-hacker.png?v=cards4)\n\n" + repo_links(latest)
         + f"\n\nLast successful data refresh: {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC\n\n[View all repositories ↗](https://github.com/{username}?tab=repositories)",
         "LANGUAGES": '<div align="center">\n\n![Live holographic language analytics](assets/language-breakdown.svg?v=4)\n\n</div>',
-        "ACTIVITY": "![Latest public GitHub activity — two events per row](assets/activity-feed.svg?v=2)",
+        "ACTIVITY": f"![Latest public GitHub activity — two events per row](assets/activity-feed.svg?v={activity_version})",
         "FOCUS": (
             '<div align="center">\n'
             '<img src="assets/identity-ring.svg" width="48%" alt="Developer identity ring"/>'
@@ -129,7 +132,7 @@ def update(root, api):
     render_latest_png(featured, root / "assets/developer-background.png", root / "assets/featured-projects-developer.png", featured=True)
     repositories_changed = replace_if_changed(root / "assets/latest-repositories-v2.svg", render_projects(latest))
     render_latest_png(latest, root / "assets/hacker-background.png.png", root / "assets/latest-repositories-hacker.png")
-    activity_changed = replace_if_changed(root / "assets/activity-feed.svg", render_activity(activity))
+    activity_changed = replace_if_changed(root / "assets/activity-feed.svg", activity_svg)
     readme_changed = replace_if_changed(readme, refreshed)
     return command_changed or language_changed or stats_changed or featured_changed or repositories_changed or activity_changed or readme_changed
 

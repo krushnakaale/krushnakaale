@@ -275,5 +275,83 @@ class StreakCacheTests(unittest.TestCase):
         self.assertNotEqual(first, version_streak_image(first, "<svg>20</svg>"))
 
 
+
+class PrivateActivityTests(unittest.TestCase):
+    def test_private_counts_and_events_are_aggregate_only(self):
+        from datetime import date
+        from scripts.private_activity import private_snapshot, private_event_key
+        api = Mock()
+        owner = {"login": "krushnakaale"}
+        repo = {"id": 10, "private": True, "owner": owner, "name": "SECRET_REPO"}
+        event = {"id": "123456", "type": "PushEvent", "public": False,
+                 "actor": owner, "repo": {"id": 10, "name": "SECRET_REPO"},
+                 "created_at": "2026-12-24T20:00:00Z"}
+        api.get.side_effect = [
+            owner,
+            [repo, dict(repo, id=11), dict(repo, id=12, owner={"login": "other"}), dict(repo, id=13, private=False)],
+            [event, event, dict(event, id="bot", actor={"login": "github-actions[bot]"}),
+             dict(event, id="foreign", repo={"id": 12}), dict(event, id="public", public=True),
+             dict(event, id="future", created_at="2026-12-26T00:00:00Z")],
+        ]
+        count, events = private_snapshot(api, "krushnakaale", date(2026, 12, 25))
+        self.assertEqual(count, 2)
+        self.assertEqual(events, {private_event_key("123456"): "2026-12-25"})
+        self.assertNotIn("SECRET_REPO", str(events))
+        self.assertNotIn("123456", str(events))
+
+    def test_missing_token_and_wrong_identity(self):
+        from datetime import date
+        from scripts.private_activity import load_private_snapshot, private_snapshot
+        self.assertEqual(load_private_snapshot("", "krushnakaale", date(2026, 12, 25)), (None, None))
+        api = Mock()
+        api.get.return_value = {"login": "other"}
+        with self.assertRaises(GitHubError):
+            private_snapshot(api, "krushnakaale", date(2026, 12, 25))
+
+    def test_private_count_svg_unknown_and_total(self):
+        from collections import Counter
+        from scripts.statistics import render_stats
+        metrics = [("Public repositories", 15), ("Project stars", 2), ("Project forks", 1), ("Followers", 4)]
+        unknown = render_stats(metrics, Counter())
+        known = render_stats(metrics, Counter(), private_count=3)
+        self.assertIn("Private: not synced", unknown)
+        self.assertIn("Private: 3", known)
+        self.assertIn("TOTAL REPOS", known)
+        self.assertIn(">18</text>", known)
+        ElementTree.fromstring(known)
+
+    def test_public_event_deduplicates_private_hash(self):
+        from datetime import date
+        from scripts.private_activity import private_event_key
+        from scripts.push_streak import add_event
+        ledger = {private_event_key("123"): "2026-12-25"}
+        add_event(ledger, {"id": "123", "type": "PushEvent", "public": True,
+                          "actor": {"login": "krushnakaale"}, "created_at": "2026-12-25T02:00:00Z"},
+                  "krushnakaale", date(2026, 12, 25))
+        self.assertEqual(len(ledger), 1)
+
+
+class PublicActivityFreshnessTests(unittest.TestCase):
+    def test_recent_public_metadata_appears_without_private_details(self):
+        from datetime import datetime, timezone
+        from scripts.activity import public_activity
+        api = Mock()
+        api.get.side_effect = [
+            [{"type": "PushEvent", "repo": {"name": "krushnakaale/older"}, "public": True,
+              "created_at": "2026-12-24T10:00:00Z"},
+             {"type": "PushEvent", "repo": {"name": "SECRET_REPO"}, "public": False,
+              "created_at": "2026-12-25T12:00:00Z"}],
+            [{"author": {"login": "krushnakaale"}, "committer": {"login": "krushnakaale"},
+              "commit": {"committer": {"date": "2026-12-25T12:52:09Z"}}}],
+        ]
+        repos = [{"name": "bhaiAI", "default_branch": "main", "pushed_at": "2026-12-25T12:52:25Z"},
+                 {"name": "SECRET_REPO", "private": True, "default_branch": "main",
+                  "pushed_at": "2026-12-25T12:55:00Z"}]
+        rows = public_activity(api, "krushnakaale", repos, datetime(2026, 12, 25, 13, tzinfo=timezone.utc))
+        self.assertEqual(rows[0][:2], ("Repo push (metadata)", "krushnakaale/bhaiAI"))
+        self.assertNotIn("SECRET_REPO", str(rows))
+        self.assertEqual(api.get.call_count, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

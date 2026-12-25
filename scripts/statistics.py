@@ -3,9 +3,12 @@ from html import escape
 from math import pi
 
 
-def render_stats(metrics, languages):
+def render_stats(metrics, languages, private_count=None):
     values = {str(label).lower(): max(0, int(value)) for label, value in list(metrics)[:4]}
     public_repos = values.get("public repositories", next(iter(values.values()), 0))
+    total_repos = public_repos + private_count if private_count is not None else public_repos
+    circle_label = "TOTAL REPOS" if private_count is not None else "PUBLIC REPOS"
+    private_label = f"Private: {private_count:,}" if private_count is not None else "Private: not synced"
     colors = ("#39FF88", "#22D3EE", "#A78BFA", "#00E5A0", "#FBBF24")
     labels = []
     for i, (label, value) in enumerate(list(metrics)[:4]):
@@ -63,9 +66,9 @@ def render_stats(metrics, languages):
 <path d="M13 -8 Q4 -17 -10 -13 L-28 -4 Q-31 0 -24 3 L-8 5 Q6 7 14 1Z" fill="url(#scales)" opacity=".7"/>
 <ellipse cx="-12" cy="-6" rx="4" ry="3" fill="#c9ad43"/><ellipse cx="-12" cy="-6" rx="1" ry="2.8" fill="#080e08"/><circle cx="-25" cy="-2" r="1" fill="#101d0c"/>
 </g></g></g>
-<text x="193" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="800" fill="#39FF88">{public_repos:,}</text>
-<text x="193" y="166" text-anchor="middle" font-family="monospace" font-size="13" fill="#8DC7A9">PUBLIC REPOS</text>
-<g font-family="Arial,sans-serif">{''.join(labels)}{''.join(legends)}</g>
+<text x="193" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="800" fill="#39FF88">{total_repos:,}</text>
+<text x="193" y="166" text-anchor="middle" font-family="monospace" font-size="13" fill="#8DC7A9">{circle_label}</text>
+<g font-family="Arial,sans-serif">{''.join(labels)}<text x="695" y="121" text-anchor="end" font-size="14" fill="#9AC9B2">{private_label}</text>{''.join(legends)}</g>
 <text x="27" y="277" font-family="monospace" font-size="11" fill="#8DA3BE">SYS::OK / LANGUAGE RING = TRACKED PROJECT LANGUAGES / SOURCE: GITHUB API</text>
 </svg>
 """

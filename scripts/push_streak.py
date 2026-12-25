@@ -38,7 +38,10 @@ def add_event(events_by_id, event, username, today):
     except (ValueError, KeyError, TypeError, AttributeError):
         return
     if day <= today:
-        events_by_id.setdefault(str(event["id"]), day.isoformat())
+        event_id = str(event["id"])
+        private_key = "private:" + hashlib.sha256(event_id.encode("utf-8")).hexdigest()
+        if private_key not in events_by_id:
+            events_by_id.setdefault(event_id, day.isoformat())
 
 
 def collect(api, username, previous, today):
@@ -151,17 +154,17 @@ def scores(days, today):
         last = day
     return current, longest, len(days)
 
-def render(days, today, events_by_id):
+def render(days, today, events_by_id, private_enabled=False):
     current, longest, total = scores(days, today)
     end = today if today in days else today - timedelta(days=1)
     start = end - timedelta(days=max(0, current-1))
     push_count = sum(start <= date.fromisoformat(d) <= end for d in events_by_id.values()) if current else 0
     lines = ['<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="240" viewBox="0 0 1100 240" role="img">',
-             '<title>Observed public push streak in IST</title>',
+             '<title>Observed personal push streak in IST</title>',
              '<rect width="1100" height="240" fill="#0D1117"/>',
              '<g font-family="monospace">',
              '<text x="30" y="32" font-size="18" fill="#39FF88">DAILY PUSH STREAK // IST</text>',
-             '<text x="1070" y="32" text-anchor="end" font-size="13" fill="#C5D1DD">PUBLIC ACTIVITY · IST</text>']
+             f'<text x="1070" y="32" text-anchor="end" font-size="13" fill="#C5D1DD">{"PUBLIC + PRIVATE" if private_enabled else "PUBLIC / PRIVATE NOT SYNCED"} · IST</text>']
     for x, label, value in zip((275, 825), ("RECORDED PUSH EVENTS", "CURRENT STREAK (DAYS)"), (push_count, current)):
         lines += [f'<text x="{x}" y="86" text-anchor="middle" font-size="38" fill="#39FF88">{value}</text>',
                   f'<text x="{x}" y="110" text-anchor="middle" font-size="15" fill="#C5D1DD">{label}</text>']
@@ -180,7 +183,7 @@ def version_streak_image(markdown, svg):
                   "assets/push-streak.svg?v=" + version, markdown)
 
 
-def refresh(root, api, username):
+def refresh(root, api, username, private_events=None):
     history = root / "assets/push-days.json"
     previous = {date.fromisoformat(d) for d in json.loads(history.read_text())} if history.exists() else set()
     today = datetime.now(IST).date()
@@ -188,12 +191,17 @@ def refresh(root, api, username):
     recorded = json.loads(ledger.read_text(encoding='utf-8')) if ledger.exists() else {}
     events_by_id = collect(api, username, recorded, today)
     corroborated = corroborated_push_days(api, username, today, events_by_id)
+    public_hashes = {"private:" + hashlib.sha256(event_id.encode("utf-8")).hexdigest()
+                     for event_id in events_by_id if not event_id.startswith("private:")}
+    for key, day in (private_events or {}).items():
+        if key not in public_hashes:
+            events_by_id.setdefault(key, day)
     days = previous | {date.fromisoformat(d) for d in events_by_id.values()} | corroborated
     # Personal events and corroborated default-branch push dates are persisted
     # so later scheduled runs cannot erase already observed activity.
     ledger.write_text(json.dumps(events_by_id, sort_keys=True, indent=2) + '\n', encoding='utf-8')
     history.write_text(json.dumps(sorted(d.isoformat() for d in days), indent=2) + "\n", encoding="utf-8")
-    svg = render(days, today, events_by_id)
+    svg = render(days, today, events_by_id, private_enabled=private_events is not None)
     (root / "assets/push-streak.svg").write_text(svg, encoding="utf-8")
     readme = root / "README.md"
     if readme.exists():

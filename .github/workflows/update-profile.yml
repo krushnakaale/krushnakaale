@@ -33,6 +33,7 @@ jobs:
       - name: Refresh and commit dashboard
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PRIVATE_ACTIVITY_TOKEN: ${{ secrets.PRIVATE_ACTIVITY_TOKEN }}
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
@@ -40,8 +41,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            python scripts/update_profile.py
-            python -c 'import os; from pathlib import Path; from scripts.github_api import GitHubAPI; from scripts.push_streak import refresh; refresh(Path.cwd(), GitHubAPI(os.environ["GH_TOKEN"]), "krushnakaale")'
+            python -m scripts.refresh_dashboard
             python scripts/tech_motion.py
             git add README.md assets/command-center.svg assets/identity-mission.svg assets/github-stats.svg assets/language-breakdown.svg assets/featured-projects.svg assets/featured-projects-developer.png assets/latest-repositories-v2.svg assets/latest-repositories-hacker.png assets/activity-feed.svg assets/tech-motion.gif assets/push-days.json assets/push-events.json assets/push-streak.svg
             if git diff --cached --quiet; then
