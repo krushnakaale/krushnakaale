@@ -7,6 +7,8 @@ import json
 import math
 import random
 import urllib.request
+import urllib.error
+import time
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 import cairosvg
@@ -37,8 +39,15 @@ def icon_for(item, size=56):
         raise ValueError(f"Missing safe SVG icon mapping for {name}; add an icon path in config")
     url = BASE + icon_path
     req = urllib.request.Request(url, headers={"User-Agent": "GitHub-profile-tech-motion"})
-    with urllib.request.urlopen(req, timeout=20) as response:
-        source = response.read(200_000)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as response:
+                source = response.read(200_000)
+            break
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
     png = cairosvg.svg2png(bytestring=source, output_width=size, output_height=size)
     return Image.open(io.BytesIO(png)).convert("RGBA")
 
@@ -54,7 +63,13 @@ def main():
     if not 12 <= n <= 48:
         raise ValueError("frames must be between 12 and 48")
     ms = max(70, int(cfg.get("frame_ms", 100)))
-    logos = [icon_for(item) for item in tech]
+    try:
+        logos = [icon_for(item) for item in tech]
+    except (urllib.error.URLError, TimeoutError) as exc:
+        if not OUT.is_file() or OUT.stat().st_size == 0:
+            raise
+        print(f"::warning::Technology icon download failed; preserving existing GIF: {exc}")
+        return
     rng = random.Random(20261123)
     # Independent, repeatable smooth paths; not fixed-position bobbing.
     motion = []
