@@ -48,7 +48,7 @@
 
 ## `05 // DAILY PUSH STREAK`
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/push-streak-light.svg?v=81094490fe93a551"/><img src="assets/push-streak.svg?v=8e55dd4bee8027e2" alt="Automatically tracked personal push streak in IST"/></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/push-streak-light.svg?v=140226a682ef1095"/><img src="assets/push-streak.svg?v=b7f18afb088ff3a2" alt="Automatically tracked personal push streak in IST"/></picture>
 
 *Based on observed personal push days; optional private activity is aggregate-only. Historical coverage may be incomplete.*
 
@@ -71,7 +71,7 @@
 
 [bhaiAI-Your-Personal-AI](https://github.com/krushnakaale/bhaiAI-Your-Personal-AI) · [yt-manager](https://github.com/krushnakaale/yt-manager) · [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant)
 
-Last successful data refresh: 2026-12-26 01:56 UTC
+Last successful data refresh: 2026-12-26 08:44 UTC
 
 [View all repositories ↗](https://github.com/krushnakaale?tab=repositories)
 <!-- REPOSITORIES:END -->
@@ -89,7 +89,7 @@ Last successful data refresh: 2026-12-26 01:56 UTC
 ## `09 // PUBLIC ACTIVITY FEED`
 
 <!-- ACTIVITY:START -->
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/activity-feed-light.svg?v=84cd86241fdaf296"/><img src="assets/activity-feed.svg?v=104c4193e18559a9" alt="Latest public GitHub activity — two events per row"/></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/activity-feed-light.svg?v=2c33e329b9a673e7"/><img src="assets/activity-feed.svg?v=71b338a9fca7cdae" alt="Latest public GitHub activity — two events per row"/></picture>
 <!-- ACTIVITY:END -->
 
 ## `10 // CONTRIBUTION SNAKE`
