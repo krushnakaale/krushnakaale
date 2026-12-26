@@ -6,7 +6,7 @@
 <text x="1070" y="32" text-anchor="end" font-size="13" fill="#334155">PUBLIC / PRIVATE NOT SYNCED · IST</text>
 <text x="275" y="86" text-anchor="middle" font-size="38" fill="#08783e">244</text>
 <text x="275" y="110" text-anchor="middle" font-size="15" fill="#334155">RECORDED PUSH EVENTS</text>
-<text x="825" y="86" text-anchor="middle" font-size="38" fill="#08783e">34</text>
+<text x="825" y="86" text-anchor="middle" font-size="38" fill="#08783e">35</text>
 <text x="825" y="110" text-anchor="middle" font-size="15" fill="#334155">CURRENT STREAK (DAYS)</text>
 <rect x="30" y="132" width="140" height="44" rx="6" fill="#cdeed7"/>
 <text x="100" y="159" text-anchor="middle" font-size="16" fill="#24513b">Sun 20</text>
@@ -20,7 +20,7 @@
 <text x="700" y="159" text-anchor="middle" font-size="16" fill="#24513b">Thu 24</text>
 <rect x="780" y="132" width="140" height="44" rx="6" fill="#cdeed7"/>
 <text x="850" y="159" text-anchor="middle" font-size="16" fill="#24513b">Fri 25</text>
-<rect x="930" y="132" width="140" height="44" rx="6" fill="#e3e7eb"/>
+<rect x="930" y="132" width="140" height="44" rx="6" fill="#cdeed7"/>
 <text x="1000" y="159" text-anchor="middle" font-size="16" fill="#24513b">Sat 26</text>
 <text x="550" y="213" text-anchor="middle" font-size="13" fill="#475569">Streak: personal events + corroborated repo push dates + historical days · IST</text>
 </g></svg>
