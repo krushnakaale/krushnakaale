@@ -49,14 +49,14 @@ def render_projects(repositories, featured=False):
     return "\n".join(elements)
 
 
-def render_latest_png(repositories, background_path, output_path, featured=False):
+def render_latest_png(repositories, background_path, output_path, featured=False, light=False):
     """Render live repository rows over one centered photographic backdrop."""
     from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 
     repos = list(repositories)
     if not featured:
-        return render_repository_cards(repos, output_path)
-    return render_featured_network(repos, output_path)
+        return render_repository_cards(repos, output_path, light=light)
+    return render_featured_network(repos, output_path, light=light)
     width = 1100
     row_height = 166
     height = 16 + max(1, (len(repos) + 1) // 2) * row_height
@@ -219,13 +219,16 @@ def render_featured_spotlight(repos, output_path):
     image.save(output_path,format="PNG",optimize=True)
 
 
-def render_repository_cards(repos, output_path):
+def render_repository_cards(repos, output_path, light=False):
     """Transparent two-column cards with readable live repository metadata."""
     from PIL import Image, ImageDraw, ImageFont
     width, step = 1100, 182
     height = 70 + max(1, (len(repos) + 1) // 2) * step
     image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
+    palette = {"#39FF88":"#08783E", "#C5D1DD":"#334155", "#101B18":"#F1F8F3", "#28483A":"#BBCFC2", "#7FB7A0":"#426758", "#8CE4BC":"#176A46"}
+    def ink(color):
+        return palette.get(color, color) if light else color
     def font(size, bold=False):
         return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans" + ("-Bold" if bold else "") + ".ttf", size)
     def fit(value, limit, size, bold=False):
@@ -235,18 +238,18 @@ def render_repository_cards(repos, output_path):
             value = value[:-1]
         return value + ("…" if value != original else "")
     def label(x, y, value, size=16, color="#C5D1DD", bold=False):
-        draw.text((x, y), str(value), font=font(size, bold), fill=color)
+        draw.text((x, y), str(value), font=font(size, bold), fill=ink(color))
     label(12, 10, "REPOSITORY STREAM", 22, "#39FF88", True)
     label(880, 15, "GITHUB API / SYNC", 14, "#39FF88")
     for i, repo in enumerate(repos):
         x, y = 12 + (i % 2) * 550, 48 + (i // 2) * step
-        draw.rounded_rectangle((x, y, x + 526, y + 166), radius=13, fill="#101B18", outline="#28483A", width=1)
-        draw.rounded_rectangle((x + 1, y + 15, x + 4, y + 151), radius=2, fill="#39FF88")
+        draw.rounded_rectangle((x, y, x + 526, y + 166), radius=13, fill=ink("#101B18"), outline=ink("#28483A"), width=1)
+        draw.rounded_rectangle((x + 1, y + 15, x + 4, y + 151), radius=2, fill=ink("#39FF88"))
         label(x + 18, y + 12, f"{i+1:02} / PUBLIC", 12, "#7FB7A0")
         label(x + 18, y + 35, fit(repo.get("name"), 490, 22, True), 22, "#39FF88", True)
         desc = " ".join(str(repo.get("description") or "Explore source code and project details.").split())
         label(x + 18, y + 75, fit(desc, 490, 15), 15)
-        draw.line((x + 18, y + 108, x + 508, y + 108), fill="#28483A")
+        draw.line((x + 18, y + 108, x + 508, y + 108), fill=ink("#28483A"))
         label(x + 18, y + 121, fit(repo.get("language") or "Other", 125, 13), 13, "#8CE4BC")
         label(x + 154, y + 121, f"STARS {int(repo.get('stargazers_count') or 0)}", 13)
         label(x + 249, y + 121, f"FORKS {int(repo.get('forks_count') or 0)}", 13)
@@ -256,18 +259,21 @@ def render_repository_cards(repos, output_path):
     image.save(output_path, format="PNG", optimize=True)
 
 
-def render_featured_network(repos, output_path):
+def render_featured_network(repos, output_path, light=False):
     """Radial investigation board using live public repository metadata."""
     from PIL import Image, ImageDraw, ImageFont
     import math
     repos = list(repos)[:4]
-    image = Image.new("RGBA", (1100, 620), (8, 15, 11, 255))
+    image = Image.new("RGBA", (1100, 620), (246, 251, 248, 255) if light else (8, 15, 11, 255))
     d = ImageDraw.Draw(image)
+    palette = {"#39FF88":"#08783E", "#D4E5DA":"#293D32", "#111F17":"#E4EFE7", "#294936":"#ABC9B6", "#91B5A0":"#426758", "#65A86B":"#6AAB87", "#294D35":"#A9CCB5", "#10251A":"#E5F2E9", "#FFFFFF":"#193B2B", "#A5C9B2":"#426758", "#101D15":"#FFFFFF", "#3B7050":"#AAC8B5", "#8DC9A3":"#426758", "#B5D0BF":"#426758"}
+    def ink(color):
+        return palette.get(color, color) if light else color
     green = "#39FF88"
     def font(size, bold=False):
         return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans" + ("-Bold" if bold else "") + ".ttf", size)
     def label(x, y, value, size=18, color="#D4E5DA", bold=False):
-        d.text((x, y), str(value), font=font(size, bold), fill=color, anchor="mm")
+        d.text((x, y), str(value), font=font(size, bold), fill=ink(color), anchor="mm")
     def fit(value, limit, size, bold=False):
         value = str(value or "")
         original = value
@@ -275,10 +281,10 @@ def render_featured_network(repos, output_path):
             value = value[:-1]
         return value + ("…" if value != original else "")
     for x in range(0, 1100, 25):
-        d.line((x, 0, x, 620), fill="#111F17")
+        d.line((x, 0, x, 620), fill=ink("#111F17"))
     for y in range(0, 620, 25):
-        d.line((0, y, 1100, y), fill="#111F17")
-    d.rounded_rectangle((5, 5, 1094, 614), radius=20, outline="#294936", width=2)
+        d.line((0, y, 1100, y), fill=ink("#111F17"))
+    d.rounded_rectangle((5, 5, 1094, 614), radius=20, outline=ink("#294936"), width=2)
     label(550, 35, "PROJECT INVESTIGATION BOARD", 23, green, True)
     label(550, 65, "FEATURED COLLECTION  /  GITHUB API", 14, "#91B5A0")
     positions = [(235, 166), (865, 166), (235, 455), (865, 455)]
@@ -287,20 +293,20 @@ def render_featured_network(repos, output_path):
         distance = math.hypot(x-cx, y-cy)
         for start in range(0, int(distance), 18):
             end = min(start+10, distance)
-            d.line((cx+(x-cx)*start/distance, cy+(y-cy)*start/distance, cx+(x-cx)*end/distance, cy+(y-cy)*end/distance), fill="#65A86B", width=2)
-    d.ellipse((cx-116,cy-116,cx+116,cy+116), outline="#294D35", width=2)
-    d.ellipse((cx-101,cy-101,cx+101,cy+101), fill="#10251A", outline=green, width=3)
+            d.line((cx+(x-cx)*start/distance, cy+(y-cy)*start/distance, cx+(x-cx)*end/distance, cy+(y-cy)*end/distance), fill=ink("#65A86B"), width=2)
+    d.ellipse((cx-116,cy-116,cx+116,cy+116), outline=ink("#294D35"), width=2)
+    d.ellipse((cx-101,cy-101,cx+101,cy+101), fill=ink("#10251A"), outline=ink(green), width=3)
     label(cx,cy-45,"SUBJECT",16,green)
     label(cx,cy-12,"FEATURED",26,"#FFFFFF",True)
     label(cx,cy+20,"PROJECTS",26,"#FFFFFF",True)
     label(cx,cy+57,f"{len(repos):02} REPOSITORIES",14,"#A5C9B2")
     for i, (repo, (x,y)) in enumerate(zip(repos, positions)):
-        d.rounded_rectangle((x-190,y-76,x+190,y+76),radius=14,fill="#101D15",outline="#3B7050",width=2)
-        d.ellipse((x-7,y-83,x+7,y-69),fill=green)
+        d.rounded_rectangle((x-190,y-76,x+190,y+76),radius=14,fill=ink("#101D15"),outline=ink("#3B7050"),width=2)
+        d.ellipse((x-7,y-83,x+7,y-69),fill=ink(green))
         label(x,y-51,f"EVIDENCE {i+1:02}",14,"#8DC9A3")
         label(x,y-18,fit(repo.get("name") or "Repository",350,22,True),22,"#FFFFFF",True)
         label(x,y+12,fit(repo.get("language") or "Other",350,16),16,green)
-        d.line((x-166,y+31,x+166,y+31),fill="#294936")
+        d.line((x-166,y+31,x+166,y+31),fill=ink("#294936"))
         label(x,y+51,f"STARS {int(repo.get('stargazers_count') or 0)}   /   FORKS {int(repo.get('forks_count') or 0)}",14,"#B5D0BF")
     label(550,585,"PUBLIC REPOSITORIES  /  AUTOMATIC REFRESH",14,"#91B5A0")
     image.save(output_path, format="PNG", optimize=True)

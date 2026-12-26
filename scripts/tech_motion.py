@@ -80,37 +80,39 @@ def main():
         motion.append((cx, cy, rng.uniform(27, 48), rng.uniform(19, 34),
                        rng.uniform(0, math.tau), 1,
                        1))
-    frames = []
-    for frame in range(n):
-        t = frame / n * math.tau
-        im = Image.new("RGBA", (w, h), (7, 14, 22, 255))
-        d = ImageDraw.Draw(im, "RGBA")
-        # Subtle cyber grid and scanner traces.
-        for x in range(0, w, 44):
-            d.line((x, 0, x, h), fill=(29, 125, 99, 23))
-        for y in range(0, h, 44):
-            d.line((0, y, w, y), fill=(29, 125, 99, 23))
-        for j in range(9):
-            px = (j * 163 + 71) % w
-            py = (j * 97 + 43) % h
-            d.ellipse((px - 2, py - 2, px + 2, py + 2), fill=(33, 215, 192, 110))
-        for i, logo in enumerate(logos):
-            cx, cy, ax, ay, offset, fx, fy = motion[i]
-            x = round(cx + ax * math.sin(fx * t + offset))
-            y = round(cy + ay * math.cos(fy * t + offset * .7))
-            # Transparent neon halo behind the real, full-color logo.
-            halo = Image.new("RGBA", (92, 92), (0, 0, 0, 0))
-            hd = ImageDraw.Draw(halo, "RGBA")
-            hd.ellipse((11, 11, 81, 81), fill=(9, 36, 36, 145), outline=(45, 255, 169, 125), width=2)
-            glow = halo.filter(ImageFilter.GaussianBlur(9))
-            im.alpha_composite(glow, (x - 46, y - 46))
-            im.alpha_composite(halo, (x - 46, y - 46))
-            im.alpha_composite(logo, (x - 28, y - 28))
-        frames.append(im.convert("RGB"))
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    frames[0].save(OUT, save_all=True, append_images=frames[1:],
-                   duration=ms, loop=0, optimize=True)
-    print(f"Generated {OUT} with {len(logos)} real drifting technology logos")
+    for light in (False, True):
+        out = OUT.with_name("tech-motion-light.gif") if light else OUT
+        frames = []
+        for frame in range(n):
+            t = frame / n * math.tau
+            im = Image.new("RGBA", (w, h), (245, 250, 247, 255) if light else (7, 14, 22, 255))
+            d = ImageDraw.Draw(im, "RGBA")
+            # Subtle cyber grid and scanner traces.
+            for x in range(0, w, 44):
+                d.line((x, 0, x, h), fill=(177, 206, 190, 35) if light else (29, 125, 99, 23))
+            for y in range(0, h, 44):
+                d.line((0, y, w, y), fill=(29, 125, 99, 23))
+            for j in range(9):
+                px = (j * 163 + 71) % w
+                py = (j * 97 + 43) % h
+                d.ellipse((px - 2, py - 2, px + 2, py + 2), fill=(30, 135, 100, 110) if light else (33, 215, 192, 110))
+            for i, logo in enumerate(logos):
+                cx, cy, ax, ay, offset, fx, fy = motion[i]
+                x = round(cx + ax * math.sin(fx * t + offset))
+                y = round(cy + ay * math.cos(fy * t + offset * .7))
+                # Transparent neon halo behind the real, full-color logo.
+                halo = Image.new("RGBA", (92, 92), (0, 0, 0, 0))
+                hd = ImageDraw.Draw(halo, "RGBA")
+                hd.ellipse((11, 11, 81, 81), fill=(225, 241, 231, 230) if light else (9, 36, 36, 145), outline=(55, 142, 94, 125) if light else (45, 255, 169, 125), width=2)
+                glow = halo.filter(ImageFilter.GaussianBlur(9))
+                im.alpha_composite(glow, (x - 46, y - 46))
+                im.alpha_composite(halo, (x - 46, y - 46))
+                im.alpha_composite(logo, (x - 28, y - 28))
+            frames.append(im.convert("RGB"))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        frames[0].save(out, save_all=True, append_images=frames[1:],
+                       duration=ms, loop=0, optimize=True)
+        print(f"Generated {out} with {len(logos)} real drifting technology logos")
 
 
 if __name__ == "__main__":

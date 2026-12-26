@@ -352,6 +352,34 @@ class PublicActivityFreshnessTests(unittest.TestCase):
         self.assertNotIn("SECRET_REPO", str(rows))
         self.assertEqual(api.get.call_count, 2)
 
+class ThemeTests(unittest.TestCase):
+    def test_light_svg_preserves_geometry_and_dark_source(self):
+        from scripts.theme_assets import light_svg
+        source = '<svg xmlns="http://www.w3.org/2000/svg"><rect width="100" fill="#0D1117"/><text fill="#39FF88">15</text></svg>'
+        light = light_svg(source)
+        self.assertIn("#0D1117", source)
+        self.assertIn("#f6f8fa", light)
+        self.assertIn("#08783e", light)
+        self.assertEqual(ElementTree.fromstring(light)[0].get("width"), "100")
+
+    def test_picture_switch_is_idempotent_and_updates_cache(self):
+        from scripts.theme_assets import theme_readme
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "assets").mkdir()
+            dark = root / "assets/test.svg"
+            light = root / "assets/test-light.svg"
+            dark.write_text("dark")
+            light.write_text("light")
+            src = '![Example](assets/test.svg)\n<img src="assets/test.svg" width="48%" alt="Example"/>'
+            first = theme_readme(root, src)
+            self.assertEqual(first.count("<picture>"), 2)
+            self.assertIn("prefers-color-scheme: light", first)
+            self.assertIn('width="48%"', first)
+            self.assertEqual(first, theme_readme(root, first))
+            light.write_text("changed")
+            self.assertNotEqual(first, theme_readme(root, first))
+
 
 if __name__ == "__main__":
     unittest.main()

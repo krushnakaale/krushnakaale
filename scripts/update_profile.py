@@ -130,8 +130,10 @@ def update(root, api, private_count=None):
     language_changed = replace_if_changed(root / "assets/language-breakdown.svg", render_language_pie(code_languages, len(eligible)))
     featured_changed = replace_if_changed(root / "assets/featured-projects.svg", render_projects(featured, featured=True))
     render_latest_png(featured, root / "assets/developer-background.png", root / "assets/featured-projects-developer.png", featured=True)
+    render_latest_png(featured, root / "assets/developer-background.png", root / "assets/featured-projects-developer-light.png", featured=True, light=True)
     repositories_changed = replace_if_changed(root / "assets/latest-repositories-v2.svg", render_projects(latest))
     render_latest_png(latest, root / "assets/hacker-background.png.png", root / "assets/latest-repositories-hacker.png")
+    render_latest_png(latest, root / "assets/hacker-background.png.png", root / "assets/latest-repositories-hacker-light.png", light=True)
     activity_changed = replace_if_changed(root / "assets/activity-feed.svg", activity_svg)
     readme_changed = replace_if_changed(readme, refreshed)
     return command_changed or language_changed or stats_changed or featured_changed or repositories_changed or activity_changed or readme_changed
