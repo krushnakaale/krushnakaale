@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="240" viewBox="0 0 1100 240" role="img">
+<title>Observed personal push streak in IST</title>
+<rect width="1100" height="240" fill="#f6f8fa"/>
+<g font-family="monospace">
+<text x="30" y="32" font-size="18" fill="#08783e">DAILY PUSH STREAK // IST</text>
+<text x="1070" y="32" text-anchor="end" font-size="13" fill="#334155">PUBLIC / PRIVATE NOT SYNCED · IST</text>
+<text x="275" y="86" text-anchor="middle" font-size="38" fill="#08783e">242</text>
+<text x="275" y="110" text-anchor="middle" font-size="15" fill="#334155">RECORDED PUSH EVENTS</text>
+<text x="825" y="86" text-anchor="middle" font-size="38" fill="#08783e">34</text>
+<text x="825" y="110" text-anchor="middle" font-size="15" fill="#334155">CURRENT STREAK (DAYS)</text>
+<rect x="30" y="132" width="140" height="44" rx="6" fill="#cdeed7"/>
+<text x="100" y="159" text-anchor="middle" font-size="16" fill="#24513b">Sun 20</text>
+<rect x="180" y="132" width="140" height="44" rx="6" fill="#cdeed7"/>
+<text x="250" y="159" text-anchor="middle" font-size="16" fill="#24513b">Mon 21</text>
+<rect x="330" y="132" width="140" height="44" rx="6" fill="#cdeed7"/>
+<text x="400" y="159" text-anchor="middle" font-size="16" fill="#24513b">Tue 22</text>
+<rect x="480" y="132" width="140" height="44" rx="6" fill="#cdeed7"/>
+<text x="550" y="159" text-anchor="middle" font-size="16" fill="#24513b">Wed 23</text>
+<rect x="630" y="132" width="140" height="44" rx="6" fill="#cdeed7"/>
+<text x="700" y="159" text-anchor="middle" font-size="16" fill="#24513b">Thu 24</text>
+<rect x="780" y="132" width="140" height="44" rx="6" fill="#cdeed7"/>
+<text x="850" y="159" text-anchor="middle" font-size="16" fill="#24513b">Fri 25</text>
+<rect x="930" y="132" width="140" height="44" rx="6" fill="#e3e7eb"/>
+<text x="1000" y="159" text-anchor="middle" font-size="16" fill="#24513b">Sat 26</text>
+<text x="550" y="213" text-anchor="middle" font-size="13" fill="#475569">Streak: personal events + corroborated repo push dates + historical days · IST</text>
+</g></svg>

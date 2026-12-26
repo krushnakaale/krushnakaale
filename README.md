@@ -1,8 +1,8 @@
 <div align="center">
 
-![Krushna Kale — Cyber Hacker Portfolio](assets/banner-v3.svg)
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/banner-v3-light.svg?v=1022c97aedf27882"/><img src="assets/banner-v3.svg?v=5ef2d9a38cdafaf8" alt="Krushna Kale — Cyber Hacker Portfolio"/></picture>
 
-![Python, Cybersecurity and Automation](assets/typing.svg)
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/typing-light.svg?v=5fca40c85563c9e8"/><img src="assets/typing.svg?v=80e6e877f813ccdc" alt="Python, Cybersecurity and Automation"/></picture>
 
 [![Portfolio](https://img.shields.io/badge/PORTFOLIO-39FF88?style=for-the-badge&logo=vercel&logoColor=0D1712&labelColor=0D1712)](https://krushnakaale.vercel.app)
 [![GitHub](https://img.shields.io/badge/GITHUB-09120C?style=for-the-badge&logo=github&logoColor=00FF41)](https://github.com/krushnakaale)
@@ -13,11 +13,11 @@
 
 <!-- FOCUS:START -->
 <div align="center">
-<img src="assets/identity-ring.svg" width="48%" alt="Developer identity ring"/><img src="assets/mission-radar.svg" width="48%" alt="Mission radar"/>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/identity-ring-light.svg?v=80d94ec8d608b220"/><img src="assets/identity-ring.svg?v=a3522f8bfb732706" width="48%" alt="Developer identity ring"/></picture><picture><source media="(prefers-color-scheme: light)" srcset="assets/mission-radar-light.svg?v=6063c73a2405146a"/><img src="assets/mission-radar.svg?v=22c24766902cf3a9" width="48%" alt="Mission radar"/></picture>
 </div>
 
 <div align="center">
-<img src="assets/identity-mission.svg" width="100%" alt="About me and current focus"/>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/identity-mission-light.svg?v=3f85417cfba88861"/><img src="assets/identity-mission.svg?v=07a9bbf0c5937b08" width="100%" alt="About me and current focus"/></picture>
 <br/><a href="https://krushnakaale.vercel.app/"><img src="https://img.shields.io/badge/EXPLORE_MY_PORTFOLIO-0D1712?style=for-the-badge&amp;logo=vercel&amp;logoColor=39FF88&amp;color=0D1712&amp;labelColor=0D1712" alt="Explore my portfolio"/></a>
 </div>
 <!-- FOCUS:END -->
@@ -26,11 +26,11 @@
 
 <div align="center">
 
-<img src="assets/tech-snake.svg" alt="Cyber cobra with neon fangs and glowing eyes" width="510" />
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/tech-snake-light.svg?v=84896796d6391631"/><img src="assets/tech-snake.svg?v=d15691e9f510a6ef" alt="Cyber cobra with neon fangs and glowing eyes" width="510" /></picture>
 
-<img src="assets/tech-motion.gif" alt="Animated tech stack with independently drifting technology badges, generated from editable config" width="900" />
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/tech-motion-light.gif?v=4de63999dfb6ff73"/><img src="assets/tech-motion.gif?v=33a89e910ee47248" alt="Animated tech stack with independently drifting technology badges, generated from editable config" width="900" /></picture>
 
-<img src="assets/tech-signal.svg" alt="Neon cyber signal" width="550" />
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/tech-signal-light.svg?v=1d313a76ef464156"/><img src="assets/tech-signal.svg?v=6096f6dedcc02974" alt="Neon cyber signal" width="550" /></picture>
 
 </div>
 
@@ -39,16 +39,16 @@
 *Verified public metrics, refreshed automatically by GitHub Actions.*
 
 <!-- STATS:START -->
-![Public repositories 15, Project stars 2, Project forks 1, Followers 4, Private repositories not synced. Includes a chart of top primary languages.](assets/github-stats.svg?v=60ff6d02460b04c5)
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/github-stats-light.svg?v=23794061ae6b11ed"/><img src="assets/github-stats.svg?v=60ff6d02460b04c5" alt="Public repositories 15, Project stars 2, Project forks 1, Followers 4, Private repositories not synced. Includes a chart of top primary languages."/></picture>
 <!-- STATS:END -->
 
-![Developer command center, latest workflow status and repository language network](assets/command-center.svg?v=2)
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/command-center-light.svg?v=35b2efef69a4761f"/><img src="assets/command-center.svg?v=3979d27d90163551" alt="Developer command center, latest workflow status and repository language network"/></picture>
 
 *Workflow status reflects the latest available run; network groups tracked projects by primary language.*
 
 ## `05 // DAILY PUSH STREAK`
 
-![Automatically tracked personal push streak in IST](assets/push-streak.svg?v=8e55dd4bee8027e2)
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/push-streak-light.svg?v=81094490fe93a551"/><img src="assets/push-streak.svg?v=8e55dd4bee8027e2" alt="Automatically tracked personal push streak in IST"/></picture>
 
 *Based on observed personal push days; optional private activity is aggregate-only. Historical coverage may be incomplete.*
 
@@ -57,7 +57,7 @@
 *Selected builds worth exploring · Purple spotlight cards · Live stars, forks and project details.*
 
 <!-- FEATURED:START -->
-![Featured project spotlight, automatically updated from GitHub](assets/featured-projects-developer.png?v=spotlight2)
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/featured-projects-developer-light.png?v=27426b4ea97ffa25"/><img src="assets/featured-projects-developer.png?v=e08f6f9266a4119c" alt="Featured project spotlight, automatically updated from GitHub"/></picture>
 
 [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant) · [Python-CLI-Projects](https://github.com/krushnakaale/Python-CLI-Projects) · [bhaiAI-Your-Personal-AI](https://github.com/krushnakaale/bhaiAI-Your-Personal-AI)
 <!-- FEATURED:END -->
@@ -67,11 +67,11 @@
 *Four most recently pushed public projects · Automatically refreshed from GitHub.*
 
 <!-- REPOSITORIES:START -->
-![Latest repositories — live GitHub data](assets/latest-repositories-hacker.png?v=cards4)
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/latest-repositories-hacker-light.png?v=043a24042f4c19a5"/><img src="assets/latest-repositories-hacker.png?v=33fd6841fe12d794" alt="Latest repositories — live GitHub data"/></picture>
 
 [bhaiAI-Your-Personal-AI](https://github.com/krushnakaale/bhaiAI-Your-Personal-AI) · [yt-manager](https://github.com/krushnakaale/yt-manager) · [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant)
 
-Last successful data refresh: 2026-12-26 01:50 UTC
+Last successful data refresh: 2026-12-26 01:56 UTC
 
 [View all repositories ↗](https://github.com/krushnakaale?tab=repositories)
 <!-- REPOSITORIES:END -->
@@ -81,7 +81,7 @@ Last successful data refresh: 2026-12-26 01:50 UTC
 <!-- LANGUAGES:START -->
 <div align="center">
 
-![Live holographic language analytics](assets/language-breakdown.svg?v=4)
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/language-breakdown-light.svg?v=ab8552f74fe4daae"/><img src="assets/language-breakdown.svg?v=30aa1aab43e14fb3" alt="Live holographic language analytics"/></picture>
 
 </div>
 <!-- LANGUAGES:END -->
@@ -89,7 +89,7 @@ Last successful data refresh: 2026-12-26 01:50 UTC
 ## `09 // PUBLIC ACTIVITY FEED`
 
 <!-- ACTIVITY:START -->
-![Latest public GitHub activity — two events per row](assets/activity-feed.svg?v=104c4193e18559a9)
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/activity-feed-light.svg?v=84cd86241fdaf296"/><img src="assets/activity-feed.svg?v=104c4193e18559a9" alt="Latest public GitHub activity — two events per row"/></picture>
 <!-- ACTIVITY:END -->
 
 ## `10 // CONTRIBUTION SNAKE`
