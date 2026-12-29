@@ -48,7 +48,7 @@
 
 ## `05 // DAILY PUSH STREAK`
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/push-streak-light.svg?v=84836e6f3cf82902"/><img src="assets/push-streak.svg?v=6fb923f05009c851" alt="Automatically tracked personal push streak in IST"/></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/push-streak-light.svg?v=84836e6f3cf82902"/><img src="assets/push-streak.svg?v=20261229-38" alt="Automatically tracked personal push streak in IST"/></picture>
 
 *Based on observed personal push days; optional private activity is aggregate-only. Historical coverage may be incomplete.*
 
