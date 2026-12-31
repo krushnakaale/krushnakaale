@@ -48,7 +48,7 @@
 
 ## `05 // DAILY PUSH STREAK`
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/push-streak-light.svg?v=bc4556f51db99399"/><img src="assets/push-streak.svg?v=c40d701ec8f97893" alt="Automatically tracked personal push streak in IST"/></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/push-streak-light.svg?v=ab147eb83fdb8b3f"/><img src="assets/push-streak.svg?v=a2f2e098c1e20a99" alt="Automatically tracked personal push streak in IST"/></picture>
 
 *Based on observed personal push days; optional private activity is aggregate-only. Historical coverage may be incomplete.*
 
@@ -67,11 +67,11 @@
 *Four most recently pushed public projects · Automatically refreshed from GitHub.*
 
 <!-- REPOSITORIES:START -->
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/latest-repositories-hacker-light.png?v=6d52d527bcc03d82"/><img src="assets/latest-repositories-hacker.png?v=d938de712fb9276d" alt="Latest repositories — live GitHub data"/></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/latest-repositories-hacker-light.png?v=f43d395ec979ac62"/><img src="assets/latest-repositories-hacker.png?v=98934ebf12776139" alt="Latest repositories — live GitHub data"/></picture>
 
 [bhaiAI-Your-Personal-AI](https://github.com/krushnakaale/bhaiAI-Your-Personal-AI) · [yt-manager](https://github.com/krushnakaale/yt-manager) · [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant)
 
-Last successful data refresh: 2026-12-31 06:34 UTC
+Last successful data refresh: 2026-12-31 14:56 UTC
 
 [View all repositories ↗](https://github.com/krushnakaale?tab=repositories)
 <!-- REPOSITORIES:END -->
@@ -89,7 +89,7 @@ Last successful data refresh: 2026-12-31 06:34 UTC
 ## `09 // PUBLIC ACTIVITY FEED`
 
 <!-- ACTIVITY:START -->
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/activity-feed-light.svg?v=862b50c01c0895d0"/><img src="assets/activity-feed.svg?v=13c06941677e3c50" alt="Latest public GitHub activity — two events per row"/></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/activity-feed-light.svg?v=792271b3f90e35eb"/><img src="assets/activity-feed.svg?v=767e656e77d186e2" alt="Latest public GitHub activity — two events per row"/></picture>
 <!-- ACTIVITY:END -->
 
 ## `10 // CONTRIBUTION SNAKE`
