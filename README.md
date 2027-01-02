@@ -48,7 +48,7 @@
 
 ## `05 // DAILY PUSH STREAK`
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/push-streak-light.svg?v=5bfe4ec754d48b85"/><img src="assets/push-streak.svg?v=28ae66b74f4517eb" alt="Automatically tracked personal push streak in IST"/></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/push-streak-light.svg?v=6c410c551d8a77de"/><img src="assets/push-streak.svg?v=dbbaefc2004ca25b" alt="Automatically tracked personal push streak in IST"/></picture>
 
 *Based on observed personal push days; optional private activity is aggregate-only. Historical coverage may be incomplete.*
 
@@ -67,11 +67,11 @@
 *Four most recently pushed public projects · Automatically refreshed from GitHub.*
 
 <!-- REPOSITORIES:START -->
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/latest-repositories-hacker-light.png?v=a9ea23a84d62ec80"/><img src="assets/latest-repositories-hacker.png?v=1ee5e3122b786812" alt="Latest repositories — live GitHub data"/></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/latest-repositories-hacker-light.png?v=32c36f1c7ee681d4"/><img src="assets/latest-repositories-hacker.png?v=9f0a9280cc559607" alt="Latest repositories — live GitHub data"/></picture>
 
 [bhaiAI-Your-Personal-AI](https://github.com/krushnakaale/bhaiAI-Your-Personal-AI) · [yt-manager](https://github.com/krushnakaale/yt-manager) · [Python-GUI-Projects](https://github.com/krushnakaale/Python-GUI-Projects) · [Myraa-Voice-Assistant](https://github.com/krushnakaale/Myraa-Voice-Assistant)
 
-Last successful data refresh: 2027-01-01 23:52 UTC
+Last successful data refresh: 2027-01-02 06:32 UTC
 
 [View all repositories ↗](https://github.com/krushnakaale?tab=repositories)
 <!-- REPOSITORIES:END -->
@@ -81,7 +81,7 @@ Last successful data refresh: 2027-01-01 23:52 UTC
 <!-- LANGUAGES:START -->
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/language-breakdown-light.svg?v=65cf195773ff9331"/><img src="assets/language-breakdown.svg?v=db43bdfa30723251" alt="Live holographic language analytics"/></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/language-breakdown-light.svg?v=eb84459adaf29783"/><img src="assets/language-breakdown.svg?v=27130727927a5842" alt="Live holographic language analytics"/></picture>
 
 </div>
 <!-- LANGUAGES:END -->
@@ -89,7 +89,7 @@ Last successful data refresh: 2027-01-01 23:52 UTC
 ## `09 // PUBLIC ACTIVITY FEED`
 
 <!-- ACTIVITY:START -->
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/activity-feed-light.svg?v=2d3e10028c370736"/><img src="assets/activity-feed.svg?v=3519ce81dba77719" alt="Latest public GitHub activity — two events per row"/></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/activity-feed-light.svg?v=a20e345829f6f238"/><img src="assets/activity-feed.svg?v=d750e95c4082cced" alt="Latest public GitHub activity — two events per row"/></picture>
 <!-- ACTIVITY:END -->
 
 ## `10 // CONTRIBUTION SNAKE`
